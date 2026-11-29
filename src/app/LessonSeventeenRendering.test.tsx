@@ -122,6 +122,12 @@ describe('Lesson 17 — hierarchy and source text', () => {
       text.indexOf('نقطة تلاقي ارتفاعات المثلث'),
     );
     expect(text).toContain('في الشكل المرافق');
+    // The figure itself renders through the real pipeline, with its printed values.
+    expect(container.querySelector('svg')).not.toBeNull();
+    expect(text).toContain('92°');
+    expect(text).toContain('20°');
+    expect(text).toContain('إعادة بناء تخطيطية');
+    expect(text).not.toContain('يوجد رسم هنا');
   });
 
   it('keeps the printed Q15 sub-sub-items subordinate and the Q13 bullets', () => {

@@ -1,4 +1,4 @@
-import type { ConstructedDiagram, ContentBlock, ReferenceDiagram, SourceRef } from '../schema';
+import type { ConstructedDiagram, ContentBlock, SourceRef } from '../schema';
 import type { FigureSpec, FigureTone, LabelPlace, XY } from '@/lib/geometryFigure';
 import { distXY, lineIntersection, midPoint, unitVec } from './lesson-10-geometry';
 import { perpendicularBisector } from './lesson-13-geometry';
@@ -371,29 +371,71 @@ export const fig17Q1Medians: ContentBlock = figureBlockOf(
 );
 
 /* -------------------------------------------------------------------------- */
-/*  G3 — Q2 ⑦: the printed angle figure stays a REFERENCE                     */
+/*  G3 — Q2 ⑦: the printed angle figure, reconstructed from its own values     */
 /* -------------------------------------------------------------------------- */
 
 /*
- * The printed marks cannot be drawn: it labels 92° at A, 20° at B and two 25°
- * halves at C. Whatever the reading of the 20° mark, the three angles add to
- * 162° or 182°, never 180°. A constructed scene would therefore have to lie
- * about at least one of the printed numbers, so the figure remains a faithful
- * reference placeholder and the Teacher Area records the contradiction.
+ * Read where the arc is actually drawn — between [BI] and [BC] — the printed
+ * figure is consistent. With 92° at A (the whole angle) and 25° + 25° on the
+ * two sides of [CI] at C, the triangle has B = 180° − 92° − 50° = 38°. The ray
+ * from B making 20° with [BC] meets the bisector of C inside the triangle, so
+ * the printed figure marks ∠IBC = 20° and leaves ∠ABI = 18°: (BI) is NOT drawn
+ * as the bisector of B, and [AI] is not drawn at all.
+ *
+ * The scene below is a schematic reconstruction of exactly those printed marks
+ * (the values are printed; the drawing is not to scale and adds no datum). It
+ * is the same situation the Teacher Area reasons about for item ⑦.
  */
-const q2AnglesReference: ReferenceDiagram = {
-  kind: 'reference',
-  origin: 'textbook',
-  id: 'fig-u3e-q2-angles',
-  alt: 'مثلث $ABC$ والنقطة $I$ داخله، والقطعتان $[BI]$ و $[CI]$ مرسومتان بالأحمر، والزاوية عند $A$ تحمل $92^\\circ$، وعند $B$ قوس مع $20^\\circ$، وعند $C$ قوسان مع $25^\\circ$ و $25^\\circ$.',
-  caption: 'الشكل المطبوع للبند ⑦ من السؤال 2 — يُقرأ من الكتاب لأن قيمه المطبوعة غير متسقة.',
-  source: exerciseSource(2, 'الشكل المطبوع: 92° + 20° + 50° = 162° (أو 92° + 40° + 50° = 182°).'),
-  reason:
-    'الشكل المطبوع غير متسق رياضياً: مجموع الزوايا المطبوعة لا يساوي 180°، فلا يمكن إعادة رسمه بدقة. ' +
-    'هذا تعارض في المصدر نفسه، لا في قراءة الصورة.',
-};
+const Q2_SCENE = (() => {
+  const B: XY = [0, 0];
+  const C: XY = [10, 0];
+  const dir = (degrees: number): XY => [
+    Math.cos((degrees * Math.PI) / 180),
+    Math.sin((degrees * Math.PI) / 180),
+  ];
+  const ray = (origin: XY, degrees: number): XY => [
+    origin[0] + dir(degrees)[0],
+    origin[1] + dir(degrees)[1],
+  ];
+  const A = lineIntersection(B, ray(B, 38), C, ray(C, 130));
+  const I = lineIntersection(B, ray(B, 20), C, ray(C, 155));
+  return { A, B, C, I };
+})();
 
-export const fig17Q2Angles: ContentBlock = { type: 'figure', diagram: q2AnglesReference };
+export const fig17Q2Angles: ContentBlock = figureBlockOf(
+  {
+    id: 'fig-u3e-q2-angles',
+    alt: 'مثلث $ABC$ والنقطة $I$ داخله، والقطعتان $[BI]$ و $[CI]$ مرسومتان بالأحمر؛ الزاوية عند $A$ تحمل $92°$، والزاوية بين $[BI]$ و $[BC]$ تحمل $20°$، والزاويتان على جانبي $[CI]$ تحملان $25°$ و $25°$.',
+    caption:
+      'إعادة بناء تخطيطية لشكل السؤال 2 ⑦ من قيمه المطبوعة نفسها: $92°$ عند $A$، و$20°$ هي الزاوية بين $[BI]$ و $[BC]$، و$25° + 25°$ على جانبي $[CI]$. هذه القيم متسقة، والزاوية $B$ المشتقة منها $38°$، والزاوية العليا بين $[BA]$ و $[BI]$ تساوي $18°$؛ فالشكل لا يرسم $[AI]$. ' +
+      CAPTION_SCHEMATIC,
+    source: exerciseSource(
+      2,
+      'الشكل المطبوع: 92° عند A، و20° بين [BI] و[BC]، و25° + 25° عند C؛ أُعيد بناؤه بهذه القيم نفسها.',
+    ),
+  },
+  {
+    segments: [
+      segment(Q2_SCENE.A, Q2_SCENE.B),
+      segment(Q2_SCENE.B, Q2_SCENE.C),
+      segment(Q2_SCENE.C, Q2_SCENE.A),
+      segment(Q2_SCENE.B, Q2_SCENE.I, { tone: 'given' }),
+      segment(Q2_SCENE.C, Q2_SCENE.I, { tone: 'given' }),
+    ],
+    angles: [
+      angleMark(Q2_SCENE.A, Q2_SCENE.B, Q2_SCENE.C, { label: '92°', radius: 1.15 }),
+      angleMark(Q2_SCENE.B, Q2_SCENE.C, Q2_SCENE.I, { label: '20°', radius: 1.5 }),
+      angleMark(Q2_SCENE.C, Q2_SCENE.B, Q2_SCENE.I, { label: '25°', radius: 1.15, ticks: 1 }),
+      angleMark(Q2_SCENE.C, Q2_SCENE.I, Q2_SCENE.A, { label: '25°', radius: 1.15, ticks: 1 }),
+    ],
+    points: [
+      point(Q2_SCENE.A, 'A', 'n'),
+      point(Q2_SCENE.B, 'B', 'sw'),
+      point(Q2_SCENE.C, 'C', 'se'),
+      point(Q2_SCENE.I, 'I', 'n', 'given'),
+    ],
+  },
+);
 
 /* -------------------------------------------------------------------------- */
 /*  G4 — Q5: the printed right triangles and F                                 */

@@ -217,9 +217,38 @@ describe('Unit 3 exercise set — teacher coverage', () => {
 
   it('flags the source limits instead of hiding them', () => {
     const limited = L17_DERIVED_SOLUTIONS.filter((solution) => solution.limitation);
-    expect(limited.map((solution) => solution.id)).toEqual(['l17-q2', 'l17-q17', 'l17-q19']);
-    expect(limited[0]!.limitation).toContain('92');
-    expect(limited[1]!.limitation).toContain('NG');
+    expect(limited.map((solution) => solution.id)).toEqual(['l17-q17', 'l17-q19']);
+    expect(limited[0]!.limitation).toContain('NG');
+  });
+
+  it('Q2 ⑦: the student figure and the teacher solution tell one and the same story', () => {
+    const step = lesson17Steps.find((s) => s.id === 'l17-step-02-agree-or-not')!;
+    const figure = step.blocks
+      .flatMap(collectDiagrams)
+      .find((diagram) => diagram.id === 'fig-u3e-q2-angles')!;
+    expect(figure.kind).toBe('constructed');
+    if (figure.kind !== 'constructed') return;
+    expect(figure.caption ?? '').toContain('إعادة بناء تخطيطية');
+    expect(figure.caption ?? '').toContain('20°');
+    expect(figure.caption ?? '').toContain('38°');
+    expect(figure.source?.note ?? '').toContain('92°');
+
+    const solution = L17_DERIVED_SOLUTIONS.find((s) => s.id === 'l17-q2')!;
+    const text = strings(solution.blocks).join(' ');
+    expect(text).toContain('⑦ غير موافق');
+    expect(text).toContain('20°');
+    expect(text).toContain('38°');
+    expect(text).toContain('18°');
+    expect(text).toContain('ليس منصف');
+    expect(solution.limitation).toBeUndefined();
+
+    // No lingering claim that a "consistent-angle" figure replaced impossible data.
+    const allText = [
+      ...lesson17Steps.flatMap((s) => strings(s.blocks)),
+      ...L17_DERIVED_SOLUTIONS.flatMap((s) => strings(s.blocks)),
+    ].join(' ');
+    expect(allText).not.toContain('بزوايا متسقة');
+    expect(allText).not.toContain('لا يمكن بناء شكل مطابق');
   });
 
   it('keeps the editorial ledger free of a fabricated question 8', () => {

@@ -313,13 +313,55 @@ describe('Unit 3 exercise set — printed geometry', () => {
     expect((Math.acos(cosine) * 180) / Math.PI).toBeCloseTo(135, 6);
   });
 
-  it('Q2 ⑦ stays an explicit reference placeholder, never a false drawing', () => {
-    const reference = L17_GIVEN_FIGURES.find((figure) => figure.id === 'fig-u3e-q2-angles')!;
-    expect(reference.block.type).toBe('figure');
-    if (reference.block.type !== 'figure') return;
-    expect(reference.block.diagram.kind).toBe('reference');
-    if (reference.block.diagram.kind !== 'reference') return;
-    expect(reference.block.diagram.reason?.length ?? 0).toBeGreaterThan(10);
+  it('Q2 ⑦ reconstructs the printed marks exactly: ∠IBC = 20°, ∠ABI = 18°', () => {
+    const block = L17_GIVEN_FIGURES.find((figure) => figure.id === 'fig-u3e-q2-angles')!.block;
+    expect(block.type).toBe('figure');
+    if (block.type !== 'figure') return;
+    expect(block.diagram.kind).toBe('constructed');
+    if (block.diagram.kind !== 'constructed') return;
+
+    const spec = specOf(block);
+    const P = Object.fromEntries((spec.points ?? []).map((p) => [p.label, p.at])) as Record<
+      string,
+      XY
+    >;
+    const angleAt = (at: XY, from: XY, to: XY): number => {
+      const u = sub(from, at);
+      const v = sub(to, at);
+      return (Math.acos(dot(u, v) / (norm(u) * norm(v))) * 180) / Math.PI;
+    };
+
+    // Printed values: 92° at A, 25° + 25° at C, and 20° between [BI] and [BC].
+    expect(angleAt(P.A!, P.B!, P.C!)).toBeCloseTo(92, 6);
+    expect(angleAt(P.C!, P.B!, P.A!)).toBeCloseTo(50, 6);
+    expect(angleAt(P.B!, P.C!, P.I!)).toBeCloseTo(20, 6);
+    expect(angleAt(P.C!, P.B!, P.I!)).toBeCloseTo(25, 6);
+    expect(angleAt(P.C!, P.I!, P.A!)).toBeCloseTo(25, 6);
+
+    // Consequences of the construction: B = 38°, so (BI) is NOT B's bisector.
+    expect(angleAt(P.B!, P.A!, P.C!)).toBeCloseTo(38, 6);
+    expect(angleAt(P.B!, P.I!, P.A!)).toBeCloseTo(18, 6);
+    expect(angleAt(P.B!, P.I!, P.A!)).not.toBeCloseTo(angleAt(P.B!, P.C!, P.I!), 6);
+
+    // I is inside ABC, and [AI] is deliberately not drawn.
+    const area = (a: XY, b: XY, c: XY): number =>
+      Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+    expect(area(P.I!, P.B!, P.C!) + area(P.I!, P.C!, P.A!) + area(P.I!, P.A!, P.B!)).toBeCloseTo(
+      area(P.A!, P.B!, P.C!),
+      6,
+    );
+    const has = (a: XY, b: XY) =>
+      (spec.segments ?? []).some(
+        (s) =>
+          (distXY(s.from, a) < EPSILON && distXY(s.to, b) < EPSILON) ||
+          (distXY(s.from, b) < EPSILON && distXY(s.to, a) < EPSILON),
+      );
+    expect(has(P.A!, P.I!)).toBe(false);
+    expect(has(P.B!, P.I!)).toBe(true);
+    expect(has(P.C!, P.I!)).toBe(true);
+
+    // Only printed angle values are labelled; no invented 18° / 38° labels.
+    expect((spec.angles ?? []).map((mark) => mark.label)).toEqual(['92°', '20°', '25°', '25°']);
   });
 });
 

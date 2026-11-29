@@ -34,7 +34,7 @@ import type { SourceRef } from '../schema';
  *  read «السؤال 7» then «السؤال 9». No string in this file mentions a question 8.
  *
  *  Wording, spelling, punctuation and notation are kept as printed. Editorial
- *  observations (the inconsistent angles of Q2 ⑦, the `NI` datum of Q17, the
+ *  observations (the reading of the Q2 ⑦ angle marks, the `NI` datum of Q17, the
  *  printed student solution of Q19) live in `lesson-17-teacher.ts` and are
  *  never inserted into a student string.
  * ============================================================================

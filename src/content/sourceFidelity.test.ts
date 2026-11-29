@@ -771,11 +771,12 @@ describe('authored material never displaces the source', () => {
     // Batch 1 of the same set adds the twenty figures printed with
     // Questions 1 to 17, and Batch 2 adds the three figures printed with
     // Questions 18 and 19, so the textbook total was 93. The Unit 3 exercise
-    // set adds one printed figure that cannot be reconstructed faithfully
-    // (Question 2 ⑦, whose printed angles do not sum to 180°); it stays a
-    // `reference` diagram, so the textbook total is now 94.
-    expect(textbookFigures).toHaveLength(94);
-    expect(new Set(textbookFigures.map((d) => d.id)).size).toBe(94);
+    // set adds one printed figure (Question 2 ⑦); its printed marks are
+    // consistent when the 20° arc is read between [BI] and [BC], so it is
+    // reconstructed as an authored schematic and stays out of this list. The
+    // textbook total remains 93 and no lesson-17 figure is a placeholder.
+    expect(textbookFigures).toHaveLength(93);
+    expect(new Set(textbookFigures.map((d) => d.id)).size).toBe(93);
     for (const diagram of textbookFigures) {
       if (diagram.kind === 'image') {
         expect(diagram.source, `${diagram.id} crop needs a printed-page source`).toBeDefined();
