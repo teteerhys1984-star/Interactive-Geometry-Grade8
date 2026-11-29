@@ -145,12 +145,13 @@ describe('implementation boundary — Lessons 1–16 across Units 1–3 (Lessons
       'lesson-14-triangle-altitude',
       'lesson-15-triangle-median',
       'lesson-16-angle-bisector',
+      'lesson-17-unit-three-exercises',
     ]);
     expect(subject.units[2]?.assessment).toBeUndefined();
   });
 
-  it('registers exactly sixteen lessons in curriculum order', () => {
-    expect(allLessons).toHaveLength(16);
+  it('registers exactly seventeen lessons in curriculum order', () => {
+    expect(allLessons).toHaveLength(17);
     expect(allLessons[0]?.lesson.id).toBe('lesson-01-translation-and-properties');
     expect(allLessons[1]?.lesson.id).toBe('lesson-02-image-of-a-point');
     expect(allLessons[2]?.lesson.id).toBe('lesson-03-image-of-a-shape');
@@ -176,6 +177,8 @@ describe('implementation boundary — Lessons 1–16 across Units 1–3 (Lessons
     expect(allLessons[14]?.unit.id).toBe('unit-03-remarkable-lines');
     expect(allLessons[15]?.lesson.id).toBe('lesson-16-angle-bisector');
     expect(allLessons[15]?.unit.id).toBe('unit-03-remarkable-lines');
+    expect(allLessons[16]?.lesson.id).toBe('lesson-17-unit-three-exercises');
+    expect(allLessons[16]?.unit.id).toBe('unit-03-remarkable-lines');
     expect(subject.units[1]?.lessons[0]?.id).toBe('lesson-08-triangle-midpoints');
     expect(subject.units[1]?.lessons[1]?.id).toBe('lesson-09-parallel-from-midpoint');
     expect(subject.units[1]?.lessons[2]?.id).toBe('lesson-10-parallel-lines-transversals');
@@ -264,6 +267,10 @@ describe('implementation boundary — Lessons 1–16 across Units 1–3 (Lessons
             { length: 34 },
             (_, index) => `صورة المصدر (الوحدة الثانية) — السؤال ${index + 1}`,
           ),
+          // Unit 3 — «تمارين الوحدة الثالثة». As in Unit 2, the supplied pages
+          // carry no printed page numbers, so every exercise is cited by its
+          // scan. The set prints no question 8.
+          'صور المصدر (الوحدة الثالثة)',
         ],
         `unexpected source page: ${page}`,
       ).toContain(page);
@@ -763,7 +770,11 @@ describe('authored material never displaces the source', () => {
     // Question 31, so the textbook total is now 70.
     // Batch 1 of the same set adds the twenty figures printed with
     // Questions 1 to 17, and Batch 2 adds the three figures printed with
-    // Questions 18 and 19, so the textbook total is now 93.
+    // Questions 18 and 19, so the textbook total was 93. The Unit 3 exercise
+    // set adds one printed figure (Question 2 ⑦); its printed marks are
+    // consistent when the 20° arc is read between [BI] and [BC], so it is
+    // reconstructed as an authored schematic and stays out of this list. The
+    // textbook total remains 93 and no lesson-17 figure is a placeholder.
     expect(textbookFigures).toHaveLength(93);
     expect(new Set(textbookFigures.map((d) => d.id)).size).toBe(93);
     for (const diagram of textbookFigures) {
@@ -1103,7 +1114,10 @@ describe('teacher resources', () => {
       // Unit 2 solutions are platform-derived teaching resources, not a
       // verbatim printed answer key. Their questions group source items, so
       // they are audited separately from the exact-match lessons below.
-      if (lesson.id === 'lesson-12-unit-two-exercises') {
+      if (
+        lesson.id === 'lesson-12-unit-two-exercises' ||
+        lesson.id === 'lesson-17-unit-three-exercises'
+      ) {
         expect(lesson.teacherResources!.textbookSolutions.length).toBeGreaterThan(0);
         continue;
       }
