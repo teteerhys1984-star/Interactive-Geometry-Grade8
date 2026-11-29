@@ -228,6 +228,8 @@ describe('Unit 3 exercise set — teacher coverage', () => {
       .find((diagram) => diagram.id === 'fig-u3e-q2-angles')!;
     expect(figure.kind).toBe('constructed');
     if (figure.kind !== 'constructed') return;
+    expect(figure.alt).toContain('بلون المعطيات المميز');
+    expect(figure.alt).not.toContain('بالأحمر');
     expect(figure.caption ?? '').toContain('إعادة بناء تخطيطية');
     expect(figure.caption ?? '').toContain('20°');
     expect(figure.caption ?? '').toContain('38°');
@@ -240,6 +242,8 @@ describe('Unit 3 exercise set — teacher coverage', () => {
     expect(text).toContain('38°');
     expect(text).toContain('18°');
     expect(text).toContain('ليس منصف');
+    expect(text).toContain('\\neq');
+    expect(text).not.toContain('≠');
     expect(solution.limitation).toBeUndefined();
 
     // No lingering claim that a "consistent-angle" figure replaced impossible data.
