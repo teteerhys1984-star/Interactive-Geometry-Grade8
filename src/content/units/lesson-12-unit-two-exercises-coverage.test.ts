@@ -25,6 +25,7 @@ import {
   L12_TITLE_Q19,
   exercisePage,
 } from './lesson-12-questions';
+import { l12StudentSolution } from './lesson-12-worked';
 
 /**
  * ============================================================================
@@ -157,7 +158,12 @@ describe('the printed exercises of the set', () => {
       // the stem of Question 6 (Batch 1) and it is item 1 of Question 34.
       const expected =
         prompt === L12_Q34_ITEM_1 ? 2 : printed.filter((entry) => entry === prompt).length;
-      const occurrences = studentStrings.filter((text) => text.includes(prompt)).length;
+      // The worked-solution card may restate the requirement, so the «exactly
+      // once» rule is checked on the exercise surface: every block of the step
+      // except the trailing solution card.
+      const occurrences = steps
+        .flatMap((step) => step.blocks.slice(0, -1).flatMap(collectStrings))
+        .filter((text) => text.includes(prompt)).length;
       expect(occurrences, `prompt "${prompt.slice(0, 24)}…"`).toBe(expected);
     }
   });
@@ -184,12 +190,18 @@ describe('the printed exercises of the set', () => {
   });
 });
 
-describe('the student view carries no answer', () => {
-  it('contains no solution, no answer key and no platform teaching block', () => {
-    const teachingBlocks = steps.flatMap((step) =>
-      step.blocks.filter((block) => block.type === 'teaching'),
-    );
-    expect(teachingBlocks).toHaveLength(0);
+describe('the student view carries the worked solutions', () => {
+  it('ends every step with the collapsible worked solution of its question', () => {
+    for (const step of steps) {
+      const number = Number(/^l12-step-(\d+)/.exec(step.id)?.[1] ?? '0');
+      expect(number, step.id).toBeGreaterThan(0);
+      const card = step.blocks.at(-1);
+      expect(card?.type, step.id).toBe('teaching');
+      if (card?.type !== 'teaching') continue;
+      expect(card.title, step.id).toBe('الحل خطوة بخطوة');
+      expect(card.collapsible, step.id).toBe(true);
+      expect(l12StudentSolution(number), step.id).not.toBeNull();
+    }
   });
 
   it('keeps teacher solution records separate from the student steps', () => {
