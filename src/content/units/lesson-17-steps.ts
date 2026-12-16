@@ -1,4 +1,5 @@
 import type { ContentBlock, LessonStep } from '@/content/schema';
+import { l17StepFigure, l17StudentSolution } from './lesson-17-teacher';
 import {
   L17_Q10_ITEM_1,
   L17_Q10_ITEM_2,
@@ -692,7 +693,16 @@ const step29: LessonStep = {
 };
 
 /** The complete student sequence, in printed order, with the Q8 gap visible. */
-export const lesson17Steps: LessonStep[] = [
+/**
+ * أرقام الأسئلة المطبوعة بترتيب الخطوات — بلا الرقم 8 الغائب من المصدر.
+ * تُستعمل لربط كل خطوة بحلّها المشروح.
+ */
+const QUESTION_NUMBERS = [
+  1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+  28, 29,
+];
+
+const BASE_STEPS: LessonStep[] = [
   step1,
   step2,
   step3,
@@ -722,3 +732,17 @@ export const lesson17Steps: LessonStep[] = [
   step28,
   step29,
 ];
+
+/**
+ * كل خطوة تحمل حلّها المشروح في نهايتها: بطاقة «الحل خطوة بخطوة» المطويّة.
+ *
+ * هذا هو نموذج الوحدة الأولى نفسه (الدروس 5–7): يرى التلميذ نصّ السؤال
+ * وشكله، ثم يحاول، ثم يكشف الحلّ بفروعه ونتيجته وتحقيقه وخطئه الشائع.
+ */
+export const lesson17Steps: LessonStep[] = BASE_STEPS.map((step, index) => {
+  const number = QUESTION_NUMBERS[index];
+  const card = number === undefined ? null : l17StudentSolution(number);
+  const stepFigure = number === undefined ? [] : l17StepFigure(number);
+  const blocks = [...step.blocks, ...stepFigure, ...(card ? [card] : [])];
+  return card || stepFigure.length > 0 ? { ...step, blocks } : step;
+});

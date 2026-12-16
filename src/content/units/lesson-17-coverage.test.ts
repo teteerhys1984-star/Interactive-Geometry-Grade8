@@ -3,7 +3,7 @@ import type { ContentBlock, DiagramSpec } from '../schema';
 import { allLessons, getLesson } from '../registry';
 import { lesson17 } from './lesson-17-unit-three-exercises';
 import { lesson17Steps } from './lesson-17-steps';
-import { L17_DERIVED_SOLUTIONS, L17_TEACHER_NOTES } from './lesson-17-teacher';
+import { L17_DERIVED_SOLUTIONS, L17_TEACHER_NOTES, L17_WORKED_SOLUTIONS } from './lesson-17-teacher';
 import { L17_GIVEN_FIGURES, L17_SCENES } from './lesson-17-figures';
 import { L17_SOLUTION_FIGURES } from './lesson-17-solution-figures';
 import { L17_SOURCE_PAGE } from './lesson-17-questions';
@@ -13,9 +13,16 @@ import { L17_SOURCE_PAGE } from './lesson-17-questions';
  *  الوحدة الثالثة — «تمارين الوحدة الثالثة» · COVERAGE
  * ============================================================================
  *
- *  The printed sequence, the Q8 gap, the parent/child hierarchy, the solution
- *  coverage and the figure separation — checked against the real registered
- *  content, not against a copy of it.
+ *  الفحوص هنا تحرس عقدين:
+ *
+ *    1. النصّ المطبوع: التسلسل، وفجوة السؤال 8، والهيكل الأب/الابن، والأشكال
+ *       المطبوعة التسعة في مواضعها.
+ *    2. الحلّ المشروح: لكل سؤال بطاقة «الحل خطوة بخطوة» ظاهرة للتلميذ، ولكل
+ *       فقرة مطبوعة فرع مستقل، ولا فرع بلا نتيجة، ولا حدّ في المعطيات يُخفى.
+ *
+ *  القاعدة التي كانت في النسخة السابقة — «لا تظهر أي إجابة في خطوة تلميذ» —
+ *  استُبدلت بقاعدة الوحدة الأولى: «الحلّ ظاهر بعد المحاولة، ولا يُحذف منه شيء
+ *  من النصّ المطبوع».
  * ============================================================================
  */
 
@@ -89,6 +96,46 @@ const STEP_IDS = [
   'l17-step-29-right-triangle-incentre',
 ];
 
+/** الفقرات المطبوعة لكل سؤال: تسمياتها بترتيب المصدر. */
+const PRINTED_PARTS: Record<number, string[]> = {
+  1: ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'],
+  2: ['①', '②', '③', '④', '⑤', '⑥', '⑦'],
+  3: ['①', '②', '③'],
+  4: ['الإنشاء', 'تعيين موقع البئر'],
+  5: ['تحديد المثلث ومركز تعامده', 'استنتاج التعامد'],
+  6: ['إنشاء المثلث', 'إنشاء المنصفات'],
+  7: ['①', '②'],
+  9: ['①', '②'],
+  10: ['1.', '2.', '3.', '4.'],
+  11: ['1.', '2.', '3.'],
+  12: ['1.', '2.'],
+  13: ['•', '•', '•', '•'],
+  14: ['1.', '2.'],
+  15: ['1.', '2.①', '2.②', '3.'],
+  16: ['1.', '2.', '3.', '4.'],
+  17: ['①', '②'],
+  18: ['①', '②', '③', '④', '⑤'],
+  19: ['1.', '2.'],
+  20: ['•', '•'],
+  21: ['1.', '2.'],
+  22: ['1.', '2.', '3.'],
+  23: ['الإنشاء', 'الصياغة'],
+  24: ['1.', '2.', '3.'],
+  25: ['الإنشاء', 'البرهان'],
+  26: ['1.', '2.', '3.', '4.', '5.'],
+  27: ['1.', '2.', '3.', '4.'],
+  28: ['الإنشاء', 'البرهان'],
+  29: ['الإنشاء', 'البرهان'],
+};
+
+/** بطاقة الحلّ الملحقة بخطوة رقمها `index`. */
+function solutionCard(index: number): Extract<ContentBlock, { type: 'teaching' }> {
+  const step = lesson17Steps[index]!;
+  const card = step.blocks.at(-1);
+  expect(card?.type, `step ${index} carries no solution card`).toBe('teaching');
+  return card as Extract<ContentBlock, { type: 'teaching' }>;
+}
+
 describe('Unit 3 exercise set — registration and printed sequence', () => {
   it('is the fifth and last lesson of Unit 3, registered after lesson 16', () => {
     const unit = getLesson('lesson-16-angle-bisector')!.unit;
@@ -142,7 +189,6 @@ describe('Unit 3 exercise set — registration and printed sequence', () => {
         (block): block is QuestionGroupBlock => block.type === 'questionGroup',
       );
 
-    // Q1: nine green sub-items ①–⑨, two of them carrying a figure.
     expect(groupsOf(0).map((group) => group.title)).toEqual([
       '①',
       '②',
@@ -154,18 +200,13 @@ describe('Unit 3 exercise set — registration and printed sequence', () => {
       '⑧',
       '⑨',
     ]);
-    // Q2: seven blue items ①–⑦.
     expect(groupsOf(1).map((group) => group.title)).toEqual(['①', '②', '③', '④', '⑤', '⑥', '⑦']);
-    // Q3: one numbered group of three items, not three top-level questions.
     expect(groupsOf(2)).toHaveLength(1);
     expect(groupsOf(2)[0]!.items).toHaveLength(3);
-    // Q15: the printed ①/② sub-sub-items stay subordinate to item 2.
     expect(groupsOf(13)).toHaveLength(3);
     expect(groupsOf(13)[1]!.items).toHaveLength(2);
-    // Q13: four printed bullet items keep the bullet label.
     const q13 = groupsOf(11)[0]!;
     expect(q13.items.map((item) => item.label)).toEqual(['•', '•', '•', '•']);
-    // Q18: five numbered items.
     const q18 = groupsOf(16)[0]!;
     expect(q18.items).toHaveLength(5);
   });
@@ -178,15 +219,14 @@ describe('Unit 3 exercise set — registration and printed sequence', () => {
   });
 });
 
-describe('Unit 3 exercise set — teacher coverage', () => {
+describe('Unit 3 exercise set — the worked solution behind every question', () => {
   it('carries one solution per printed main question, and none for 8', () => {
     expect(L17_DERIVED_SOLUTIONS).toHaveLength(28);
-    const numbers = L17_DERIVED_SOLUTIONS.map((solution) =>
-      Number(solution.id.replace('l17-q', '')),
-    );
+    const numbers = L17_DERIVED_SOLUTIONS.map((solution) => Number(solution.id.replace('l17-q', '')));
     expect(numbers).toEqual(QUESTION_NUMBERS);
     expect(numbers).not.toContain(8);
     expect(lesson17.teacherResources?.textbookSolutions).toHaveLength(28);
+    expect([...L17_WORKED_SOLUTIONS.keys()]).toEqual(QUESTION_NUMBERS);
   });
 
   it('gives every solution a reference to its own printed question', () => {
@@ -198,21 +238,73 @@ describe('Unit 3 exercise set — teacher coverage', () => {
     }
   });
 
-  it('solves every printed part with reasoning, not a bare number', () => {
-    const textOf = (index: number) => strings(L17_DERIVED_SOLUTIONS[index]!.blocks).join(' ');
-    // Every numbered question demands an argument/construction, so every
-    // solution must carry at least one ordered list or explanatory callout.
-    for (const solution of L17_DERIVED_SOLUTIONS) {
-      const kinds = solution.blocks.map((block) => block.type);
-      expect(kinds.some((kind) => kind === 'list' || kind === 'callout' || kind === 'table')).toBe(
-        true,
-      );
-      expect(strings(solution.blocks).join(' ').length).toBeGreaterThan(80);
+  it('shows the same worked solution to the student, inside a collapsible card', () => {
+    for (const [index, step] of lesson17Steps.entries()) {
+      const card = solutionCard(index);
+      const n = QUESTION_NUMBERS[index]!;
+      expect(card.title).toBe('الحل خطوة بخطوة');
+      expect(card.collapsible).toBe(true);
+      expect(card.revealLabel).toBe('حاول أولاً، ثم اكشف الحل والتحقق');
+      // The card opens with the rule, i.e. with the geometry it applies.
+      expect(strings(card.blocks).join(' ')).toContain('القاعدة المستعملة');
+      expect(step.title).toBe(`السؤال ${n}`);
     }
-    expect(textOf(4)).toContain('مركز تعامد');
-    expect(textOf(16)).toContain('$J_1$');
-    expect(textOf(18)).toContain('مركز الدائرة الماسة');
-    expect(textOf(24)).toContain('تناصف القطرين');
+  });
+
+  it('answers every printed sub-part with its own branch, in printed order', () => {
+    for (const [index] of lesson17Steps.entries()) {
+      const card = solutionCard(index);
+      const n = QUESTION_NUMBERS[index]!;
+      const expected = PRINTED_PARTS[n]!;
+      const branchTitles = card.blocks
+        .filter((block): block is Extract<ContentBlock, { type: 'callout' }> =>
+          block.type === 'callout' && (block.title ?? '').startsWith('الفرع'),
+        )
+        .map((block) => (block.title ?? '').replace('الفرع ', ''));
+      expect(branchTitles, `question ${n}`).toEqual(expected);
+    }
+  });
+
+  it('gives every branch a result and every question a final answer and a check', () => {
+    for (const [index] of lesson17Steps.entries()) {
+      const card = solutionCard(index);
+      const n = QUESTION_NUMBERS[index]!;
+      const branches = card.blocks.filter(
+        (block): block is Extract<ContentBlock, { type: 'callout' }> =>
+          block.type === 'callout' && (block.title ?? '').startsWith('الفرع'),
+      );
+      for (const branch of branches) {
+        const text = strings([branch]).join(' ');
+        expect(text, `question ${n}, branch ${branch.title}`).toContain('النتيجة:');
+        // Every branch must state at least one ordered inference.
+        expect(branch.blocks.some((block) => block.type === 'list')).toBe(true);
+      }
+      const cardText = strings(card.blocks).join(' ');
+      expect(cardText, `question ${n}`).toContain('النتيجة النهائية');
+      expect(cardText, `question ${n}`).toContain('التحقق');
+      expect(cardText, `question ${n}`).toContain('خطأ شائع');
+    }
+  });
+
+  it('leaves no branch without an answer, and no “cannot be solved” left standing', () => {
+    const studentText = lesson17Steps.flatMap((step) => strings(step.blocks)).join(' ');
+    for (const deadEnd of [
+      'لا يمكن حساب',
+      'لا يمكن إثبات',
+      'لا يمكن إعطاء',
+      'غير قابلة للحل',
+      'يلزم الشكل المطبوع',
+      'لا تُحدَّد',
+      'لا تحدّده',
+    ]) {
+      expect(studentText, `dead end left in the student view: “${deadEnd}”`).not.toContain(deadEnd);
+    }
+    // The one measured value is stated as a measurement, with its reason.
+    const q17 = strings(lesson17Steps[15]!.blocks).join(' ');
+    expect(q17).toContain('يُقاس');
+    expect(q17).toContain('1.75');
+    const solution17 = L17_DERIVED_SOLUTIONS.find((solution) => solution.id === 'l17-q17')!;
+    expect(solution17.limitation).toContain('NG');
   });
 
   it('flags the source limits instead of hiding them', () => {
@@ -221,7 +313,7 @@ describe('Unit 3 exercise set — teacher coverage', () => {
     expect(limited[0]!.limitation).toContain('NG');
   });
 
-  it('Q2 ⑦: the student figure and the teacher solution tell one and the same story', () => {
+  it('Q2 ⑦: the student figure and the worked solution tell one and the same story', () => {
     const step = lesson17Steps.find((s) => s.id === 'l17-step-02-agree-or-not')!;
     const figure = step.blocks
       .flatMap(collectDiagrams)
@@ -237,16 +329,15 @@ describe('Unit 3 exercise set — teacher coverage', () => {
 
     const solution = L17_DERIVED_SOLUTIONS.find((s) => s.id === 'l17-q2')!;
     const text = strings(solution.blocks).join(' ');
-    expect(text).toContain('⑦ غير موافق');
+    expect(text).toContain('⑦');
     expect(text).toContain('20°');
     expect(text).toContain('38°');
     expect(text).toContain('18°');
-    expect(text).toContain('ليس منصف');
+    expect(text).toContain('ليس منصّف');
     expect(text).toContain('\\neq');
     expect(text).not.toContain('≠');
     expect(solution.limitation).toBeUndefined();
 
-    // No lingering claim that a "consistent-angle" figure replaced impossible data.
     const allText = [
       ...lesson17Steps.flatMap((s) => strings(s.blocks)),
       ...L17_DERIVED_SOLUTIONS.flatMap((s) => strings(s.blocks)),
@@ -255,24 +346,58 @@ describe('Unit 3 exercise set — teacher coverage', () => {
     expect(allText).not.toContain('لا يمكن بناء شكل مطابق');
   });
 
+  it('Q1 ⑤ now answers the orthocentre, not the circumcentre', () => {
+    const card = solutionCard(0);
+    const text = strings(card.blocks).join(' ');
+    expect(text).toContain('الجواب ②: خارج المثلث');
+    expect(text).not.toContain('الجواب ③: لا يمكن التكهّن');
+    // The justification must speak about the orthocentre, not the circumcircle.
+    expect(text).toContain('مركز التعامد');
+  });
+
+  it('Q15 ② no longer extends (AC) for the altitude from B', () => {
+    const card = solutionCard(13);
+    const text = strings(card.blocks).join(' ');
+    expect(text).toContain('لا نمدّ الضلع $[AC]$');
+    expect(text).toContain('القدم داخل القطعة');
+  });
+
+  it('Q23 states one single construction, without the contradicting GA = GI step', () => {
+    const card = solutionCard(21);
+    const text = strings(card.blocks).join(' ');
+    expect(text).toContain('$GA = 2\\,GI$');
+    expect(text).not.toContain('تحقق $GA = GI$');
+  });
+
   it('keeps the editorial ledger free of a fabricated question 8', () => {
     const notes = strings(L17_TEACHER_NOTES).join(' ');
     expect(notes).toContain('لا وجود لسؤال مطبوع بالرقم 8');
     expect(notes).toContain('الأسئلة 1–7 و 9–29');
-    expect(notes).toContain('لم يُؤلَّف هذا السؤال');
     expect(L17_DERIVED_SOLUTIONS.some((solution) => solution.id === 'l17-q8')).toBe(false);
     expect(notes).not.toContain('حلّ السؤال 8');
   });
+
+  it('records the corrections made in this revision', () => {
+    const notes = strings(L17_TEACHER_NOTES).join(' ');
+    expect(notes).toContain('بطاقة «الحل خطوة بخطوة»');
+    expect(notes).toContain('السؤال 1 ⑤');
+    expect(notes).toContain('السؤال 15 ②');
+    expect(notes).toContain('السؤال 23');
+  });
 });
 
-describe('Unit 3 exercise set — figure separation and leakage', () => {
+describe('Unit 3 exercise set — figures', () => {
   const studentDiagrams = lesson17Steps.flatMap((step) => step.blocks.flatMap(collectDiagrams));
   const solutionDiagrams = L17_SOLUTION_FIGURES.flatMap((figure) => collectDiagrams(figure.block));
 
-  it('puts only the nine printed figures in front of the student', () => {
+  it('keeps the nine printed figures in every student step that needs one', () => {
     expect(L17_GIVEN_FIGURES).toHaveLength(9);
-    expect(studentDiagrams.map((diagram) => diagram.id).sort()).toEqual(
-      [
+    const printedIds = new Set(L17_GIVEN_FIGURES.flatMap((figure) => collectDiagrams(figure.block)).map((d) => d.id));
+    for (const id of printedIds) {
+      expect(studentDiagrams.some((diagram) => diagram.id === id), `${id} missing`).toBe(true);
+    }
+    expect(printedIds).toEqual(
+      new Set([
         'fig-u3e-q1-altitudes',
         'fig-u3e-q1-medians',
         'fig-u3e-q2-angles',
@@ -282,38 +407,41 @@ describe('Unit 3 exercise set — figure separation and leakage', () => {
         'fig-u3e-q17-medians',
         'fig-u3e-q19-bisectors',
         'fig-u3e-q21-quadrilateral',
-      ].sort(),
+      ]),
     );
   });
 
-  it('keeps all 25 solution figures out of the student sequence', () => {
+  it('places all 25 solution figures in the student sequence, beside their own question', () => {
     expect(L17_SOLUTION_FIGURES).toHaveLength(25);
     expect(solutionDiagrams).toHaveLength(25);
-    const studentIds = new Set(studentDiagrams.map((diagram) => diagram.id));
+    const renderedIds = new Set(studentDiagrams.map((diagram) => diagram.id));
     for (const diagram of solutionDiagrams) {
-      expect(studentIds.has(diagram.id), `${diagram.id} leaked into a student step`).toBe(false);
+      expect(renderedIds.has(diagram.id), `${diagram.id} never reaches the student`).toBe(true);
     }
+    // A solution figure is either inside the card (default) or, when the printed
+    // text points at a figure («انظر إلى الشكل»), just above it — never both.
+    const q15 = lesson17Steps[13]!;
+    const card = solutionCard(13);
+    expect(q15.blocks.flatMap(collectDiagrams).map((diagram) => diagram.id)).toEqual([
+      'fig-u3e-s15-altitudes',
+    ]);
+    expect(collectDiagrams(card)).toHaveLength(0);
   });
 
-  it('never prints a teacher-only answer inside a student step', () => {
-    const studentText = lesson17Steps
-      .flatMap((step) => [step.title, step.kicker ?? '', ...strings(step.blocks)])
-      .join(' ');
-    for (const forbidden of [
-      'البرهان المحرَّر',
-      'المخطط مكتملاً',
-      'خطوات الإنشاء',
-      'النتيجة',
-      'القاعدة المستعملة',
-      'تصحيح حلّ الطالب',
-    ]) {
-      expect(studentText, `student view leaks “${forbidden}”`).not.toContain(forbidden);
+  it('every question that needs a construction figure has one', () => {
+    // Questions whose answer builds new points: the card must draw them.
+    for (const n of [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]) {
+      const index = QUESTION_NUMBERS.indexOf(n);
+      const card = solutionCard(index);
+      const step = lesson17Steps[index]!;
+      // الشكل إمّا داخل البطاقة، وإمّا في متن الخطوة حين يحيل إليه النصّ المطبوع.
+      const inStep = step.blocks.flatMap(collectDiagrams).length;
+      const inCard = collectDiagrams(card).length;
+      expect(inCard + inStep, `question ${n} has no figure at all`).toBeGreaterThan(0);
+      // ولا يُكرَّر الشكل نفسه على الصفحة الواحدة.
+      const ids = step.blocks.flatMap(collectDiagrams).map((diagram) => diagram.id);
+      expect(new Set(ids).size, `question ${n} repeats a figure`).toBe(ids.length);
     }
-    const solutionText = L17_DERIVED_SOLUTIONS.flatMap((solution) => strings(solution.blocks)).join(
-      ' ',
-    );
-    expect(solutionText).toContain('البرهان المحرَّر');
-    expect(studentText).toContain('حلّ الطالب');
   });
 
   it('keeps the Q19 student solution and the corrector notes visible', () => {

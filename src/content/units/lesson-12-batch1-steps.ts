@@ -1,4 +1,5 @@
 import type { ContentBlock, LessonStep } from '@/content/schema';
+import { lesson12StepsWithCards } from './lesson-12-worked';
 import {
   fig12bQ1,
   fig12bQ1CaseOne,
@@ -510,7 +511,7 @@ const step17: LessonStep = {
 };
 
 /** The student sequence of Batch 1, in printed order. */
-export const lesson12Batch1Steps: LessonStep[] = [
+const BASE_STEPS: LessonStep[] = [
   step1,
   step2,
   step3,
@@ -529,3 +530,7 @@ export const lesson12Batch1Steps: LessonStep[] = [
   step16,
   step17,
 ];
+
+/** الحلقات التعليمية مع بطاقة الحلّ في نهاية كل خطوة. */
+export const lesson12Batch1Steps: LessonStep[] = lesson12StepsWithCards(BASE_STEPS);
+

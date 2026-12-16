@@ -15,9 +15,12 @@ import {
  *  rendered to students — a student must never read an editorial remark as if
  *  it were the book's text.
  *
- *  There are NO SOLUTIONS here, and no `textbookSolutions` records: the page
- *  prints open exercises with no answers, and this pass adds no solution, no
- *  answer key, no worked proof and no answer-revealing hint.
+ *  These notes carry NO solutions. The worked solutions of the 34 printed
+ *  questions live in `lesson-12-worked.ts`, which builds both surfaces from a
+ *  single record per question: the pupil card appended to each step and the
+ *  teacher ledger exposed through `textbookSolutions`. Keeping the two apart
+ *  means an editorial remark can never be read as part of a solution, and a
+ *  solution can never be read as an editorial remark.
  * ============================================================================
  */
 

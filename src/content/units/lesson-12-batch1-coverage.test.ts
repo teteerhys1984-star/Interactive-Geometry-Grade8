@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import '@/components/diagram/renderers';
 import { registeredRendererKeys } from '@/components/diagram/registry';
 import type { ContentBlock, DiagramSpec, LessonStep } from '@/content/schema';
+import { l12StudentSolution } from './lesson-12-worked';
 import { lesson12 } from './lesson-12-unit-two-exercises';
 import { LESSON12_BATCH1_FIGURES } from './lesson-12-batch1-figures';
 import {
@@ -230,12 +231,19 @@ describe('the Batch 1 exercises of the set', () => {
   });
 });
 
-describe('Batch 1 solutions remain teacher-only', () => {
-  it('keeps platform teaching blocks out of the student steps while exposing teacher resources separately', () => {
-    const teachingBlocks = steps.flatMap((step) =>
-      step.blocks.filter((block) => block.type === 'teaching'),
-    );
-    expect(teachingBlocks).toHaveLength(0);
+describe('Batch 1 solutions reach the student, beside each question', () => {
+  it('ends every student step with the worked solution card of its own question', () => {
+    for (const step of steps) {
+      const number = Number(/^l12-step-(\d+)/.exec(step.id)?.[1] ?? '0');
+      expect(number, step.id).toBeGreaterThan(0);
+      const card = step.blocks.at(-1);
+      expect(card?.type, step.id).toBe('teaching');
+      if (card?.type !== 'teaching') continue;
+      expect(card.title, step.id).toBe('الحل خطوة بخطوة');
+      expect(card.collapsible, step.id).toBe(true);
+      expect(card.revealLabel, step.id).toBe('حاول أولاً، ثم اكشف الحل والتحقق');
+      expect(l12StudentSolution(number), step.id).not.toBeNull();
+    }
     expect((lesson12.teacherResources?.textbookSolutions ?? []).length).toBeGreaterThan(0);
   });
 
