@@ -10,6 +10,18 @@ import '@/styles/global.css';
 const container = document.getElementById('root');
 if (!container) throw new Error('Root container #root was not found.');
 
+/**
+ * Offline support (P3-10). Registered in production only: the dev server serves
+ * modules that the worker must never cache. `public/sw.js` explains the rules.
+ */
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
+      scope: import.meta.env.BASE_URL,
+    });
+  });
+}
+
 createRoot(container).render(
   <StrictMode>
     {/*

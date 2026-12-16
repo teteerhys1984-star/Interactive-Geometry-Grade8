@@ -135,7 +135,9 @@ function printedCard(
 ): ContentBlock[] {
   const group: ContentBlock = {
     type: 'questionGroup',
-    items: items.map((item) => (item.label ? { label: item.label, text: item.text } : { text: item.text })),
+    items: items.map((item) =>
+      item.label ? { label: item.label, text: item.text } : { text: item.text },
+    ),
   };
   if (stem) return [{ type: 'paragraph', text: stem }, ...(items.length ? [group] : [])];
   return items.length ? [group] : [];
@@ -145,14 +147,13 @@ function printedCard(
  * One BLUE sub-item of a green exercise: the blue number is the group title,
  * the printed lines under it are its items.
  */
-function blueItem(
-  label: string,
-  lines: { label?: string; text: string }[],
-): ContentBlock {
+function blueItem(label: string, lines: { label?: string; text: string }[]): ContentBlock {
   return {
     type: 'questionGroup',
     title: label,
-    items: lines.map((line) => (line.label ? { label: line.label, text: line.text } : { text: line.text })),
+    items: lines.map((line) =>
+      line.label ? { label: line.label, text: line.text } : { text: line.text },
+    ),
   };
 }
 
@@ -222,24 +223,12 @@ const step2: LessonStep = {
   ),
   blocks: [
     { type: 'paragraph', text: L12B_Q2_STEM },
-    blueItem('①', [
-      { text: L12B_Q2_ITEM_1 },
-      { text: L12B_Q2_ANSWER_1 },
-    ]),
+    blueItem('①', [{ text: L12B_Q2_ITEM_1 }, { text: L12B_Q2_ANSWER_1 }]),
     { type: 'figure', diagram: fig12bQ2Circles },
-    blueItem('②', [
-      { text: L12B_Q2_ITEM_2 },
-      { text: L12B_Q2_ANSWER_2 },
-    ]),
+    blueItem('②', [{ text: L12B_Q2_ITEM_2 }, { text: L12B_Q2_ANSWER_2 }]),
     { type: 'figure', diagram: fig12bQ2Triangle },
-    blueItem('③', [
-      { text: L12B_Q2_ITEM_3 },
-      { text: L12B_Q2_ANSWER_3 },
-    ]),
-    blueItem('④', [
-      { text: L12B_Q2_ITEM_4 },
-      { text: L12B_Q2_ANSWER_4 },
-    ]),
+    blueItem('③', [{ text: L12B_Q2_ITEM_3 }, { text: L12B_Q2_ANSWER_3 }]),
+    blueItem('④', [{ text: L12B_Q2_ITEM_4 }, { text: L12B_Q2_ANSWER_4 }]),
     { type: 'figure', diagram: fig12bQ2Quadrilateral },
   ],
 };
@@ -283,10 +272,7 @@ const step5: LessonStep = {
   origin: 'source',
   kicker: 'تمارين الوحدة الثانية — السؤال 5',
   title: 'السؤال 5',
-  source: batch1Source(
-    5,
-    'البند 1 مطبوع «في في» — تكرار الكلمة في الكتاب، أُعيد كما هو.',
-  ),
+  source: batch1Source(5, 'البند 1 مطبوع «في في» — تكرار الكلمة في الكتاب، أُعيد كما هو.'),
   blocks: [
     ...printedCard(L12B_Q5_STEM, [
       { label: '1.', text: L12B_Q5_ITEM_1 },
@@ -362,9 +348,7 @@ const step9: LessonStep = {
       type: 'callout',
       variant: 'hint',
       title: L12B_Q9_REMEMBER_TITLE,
-      blocks: [
-        { type: 'list', ordered: false, items: [L12B_Q9_REMEMBER_1, L12B_Q9_REMEMBER_2] },
-      ],
+      blocks: [{ type: 'list', ordered: false, items: [L12B_Q9_REMEMBER_1, L12B_Q9_REMEMBER_2] }],
     },
     { type: 'figure', diagram: fig12bQ9 },
   ],
@@ -398,7 +382,7 @@ const step11: LessonStep = {
   title: 'السؤال 11',
   source: batch1Source(
     11,
-    'النص مطبوع «القطعة $[OI]$ تقطع $C$ في $S$» مع كتابة $C$ مائلة و$C\'$ قائمة؛ أُعيد كما هو ولا شكل مطبوع له.',
+    "النص مطبوع «القطعة $[OI]$ تقطع $C$ في $S$» مع كتابة $C$ مائلة و$C'$ قائمة؛ أُعيد كما هو ولا شكل مطبوع له.",
   ),
   blocks: [
     ...printedCard(L12B_Q11_STEM, [
@@ -433,10 +417,7 @@ const step13: LessonStep = {
   kicker: 'تمارين الوحدة الثانية — السؤال 13',
   title: 'السؤال 13',
   source: batch1Source(13),
-  blocks: [
-    ...printedCard(L12B_Q13_STEM, []),
-    { type: 'figure', diagram: fig12bQ13 },
-  ],
+  blocks: [...printedCard(L12B_Q13_STEM, []), { type: 'figure', diagram: fig12bQ13 }],
 };
 
 /* -------------------------------------------------------------------------- */
@@ -504,10 +485,7 @@ const step17: LessonStep = {
   kicker: 'تمارين الوحدة الثانية — السؤال 17',
   title: 'السؤال 17',
   source: batch1Source(17),
-  blocks: [
-    ...printedCard(L12B_Q17_STEM, []),
-    { type: 'figure', diagram: fig12bQ17 },
-  ],
+  blocks: [...printedCard(L12B_Q17_STEM, []), { type: 'figure', diagram: fig12bQ17 }],
 };
 
 /** The student sequence of Batch 1, in printed order. */
@@ -533,4 +511,3 @@ const BASE_STEPS: LessonStep[] = [
 
 /** الحلقات التعليمية مع بطاقة الحلّ في نهاية كل خطوة. */
 export const lesson12Batch1Steps: LessonStep[] = lesson12StepsWithCards(BASE_STEPS);
-

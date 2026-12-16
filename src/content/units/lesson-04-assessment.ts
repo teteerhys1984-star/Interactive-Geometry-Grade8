@@ -54,7 +54,9 @@ export const lesson04Assessment: AssessmentInput = {
         'يتطابق مثلثان إذا تساوى طول ضلع وقياسا الزاويتين المجاورتين له من أحدهما مع مقابلاتها في المثلث الآخر.',
       ),
       answer: true,
-      explanation: p('هذه هي الحالة الثانية الواردة في الدرس، بشرط أن تكون الزاويتان مجاورتين للضلع المعلوم.'),
+      explanation: p(
+        'هذه هي الحالة الثانية الواردة في الدرس، بشرط أن تكون الزاويتان مجاورتين للضلع المعلوم.',
+      ),
     },
     {
       id: 'l4-q03-correspondence',
@@ -68,7 +70,9 @@ export const lesson04Assessment: AssessmentInput = {
         choice('l4-q03-c', '$[EF]$'),
       ],
       correctChoiceId: 'l4-q03-a',
-      explanation: p('الترتيب $ABC \\cong DEF$ يعني $A \\leftrightarrow D$ و$B \\leftrightarrow E$، فيقابل $[AB]$ الضلع $[DE]$.'),
+      explanation: p(
+        'الترتيب $ABC \\cong DEF$ يعني $A \\leftrightarrow D$ و$B \\leftrightarrow E$، فيقابل $[AB]$ الضلع $[DE]$.',
+      ),
     },
     {
       id: 'l4-q04-aaa-not-enough',
@@ -150,9 +154,7 @@ export const lesson04Assessment: AssessmentInput = {
       type: 'multiple-choice',
       origin: 'authored',
       skill: 'الاستنتاج من التطابق',
-      prompt: p(
-        'في التمرين ③، أثبتنا أن $MEB \\cong MFC$. أي مساواة تنتج مباشرة من هذا التطابق؟',
-      ),
+      prompt: p('في التمرين ③، أثبتنا أن $MEB \\cong MFC$. أي مساواة تنتج مباشرة من هذا التطابق؟'),
       choices: [
         choice('l4-q10-a', '$ME = MF$'),
         choice('l4-q10-b', '$AB = BC$'),

@@ -88,9 +88,7 @@ function mergeSpecs(viewBox: FigureSpec['viewBox'], specs: FigureSpec[]): Figure
 
 export function CongruenceCasesLab({ spec }: { spec: InteractiveDiagram }) {
   const cases = readCases(spec.params.cases);
-  const vectorFrom = readPoint(
-    (spec.params.vector as Record<string, unknown> | undefined)?.from,
-  );
+  const vectorFrom = readPoint((spec.params.vector as Record<string, unknown> | undefined)?.from);
   const vectorTo = readPoint((spec.params.vector as Record<string, unknown> | undefined)?.to);
   const [activeCase, setActiveCase] = useState(0);
   const [stage, setStage] = useState(0);
@@ -242,9 +240,7 @@ export function CongruenceCasesLab({ spec }: { spec: InteractiveDiagram }) {
               </p>
             </>
           ) : (
-            <p>
-              أكملت المثلث. انتقل إلى المرحلة الثالثة لرسم الصورة ومقارنة العناصر عنصراً بعنصر.
-            </p>
+            <p>أكملت المثلث. انتقل إلى المرحلة الثالثة لرسم الصورة ومقارنة العناصر عنصراً بعنصر.</p>
           )}
         </div>
       ) : (

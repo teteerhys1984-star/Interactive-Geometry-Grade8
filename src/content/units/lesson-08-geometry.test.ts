@@ -42,11 +42,7 @@ const close = (value: number, expected: number, tolerance = 1e-9) =>
 
 describe('page 31 — the three activity triangles are acute, right and obtuse at A', () => {
   it('prints exactly the three cases the activity asks the student to draw', () => {
-    expect(activityTriangles.map((triangle) => triangle.id)).toEqual([
-      'acute',
-      'right',
-      'obtuse',
-    ]);
+    expect(activityTriangles.map((triangle) => triangle.id)).toEqual(['acute', 'right', 'obtuse']);
     expect(activityTriangles.map((triangle) => triangle.label)).toEqual(['①', '②', '③']);
   });
 

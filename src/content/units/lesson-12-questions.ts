@@ -154,12 +154,9 @@ export const L12_Q34_REMEMBER_2 = '$MA = MB$.';
 /*  Question 18 (`batch2/image-1.png`) — no printed green section title       */
 /* -------------------------------------------------------------------------- */
 
-export const L12_Q18_STEM =
-  'في كلٍّ من الحالتين ① و ② احسب الطول $EJ$.';
-export const L12_Q18_CASE_1 =
-  '$F \\in [EH]$ و $J \\in [EK]$\nو $(FJ) \\parallel (HK)$';
-export const L12_Q18_CASE_2 =
-  '$E \\in [MB]$ و $J \\in [MA]$\nو $(EJ) \\parallel (BA)$';
+export const L12_Q18_STEM = 'في كلٍّ من الحالتين ① و ② احسب الطول $EJ$.';
+export const L12_Q18_CASE_1 = '$F \\in [EH]$ و $J \\in [EK]$\nو $(FJ) \\parallel (HK)$';
+export const L12_Q18_CASE_2 = '$E \\in [MB]$ و $J \\in [MA]$\nو $(EJ) \\parallel (BA)$';
 
 /* -------------------------------------------------------------------------- */
 /*  Question 19 (`batch2/image-2.png`) — «تعلُّم تحرير إثبات»                  */
@@ -167,10 +164,8 @@ export const L12_Q18_CASE_2 =
 
 export const L12_Q19_INTRO =
   'اقرأ النص والحل المنجز من قبل أحد الطلاب. ثم حرِّرْ الحل مع الأخذ بمجمل ملاحظات المصحح.';
-export const L12_Q19_GIVEN =
-  'خذْ بالاعتبار المعلومات المعبر عنها بالرموز على الشكل المرافق،';
-export const L12_Q19_GOAL =
-  'ثم أثبت أنَّ النقطة $D$ هي منتصف القطعة $[JK]$.';
+export const L12_Q19_GIVEN = 'خذْ بالاعتبار المعلومات المعبر عنها بالرموز على الشكل المرافق،';
+export const L12_Q19_GOAL = 'ثم أثبت أنَّ النقطة $D$ هي منتصف القطعة $[JK]$.';
 
 /** Printed blue heading introducing the student draft + grader remarks. */
 export const L12_Q19_DRAFT_HEAD = 'حل الطالب، مع ملاحظات المصحح';
@@ -180,8 +175,7 @@ export const L12_Q19_DRAFT_HEAD = 'حل الطالب، مع ملاحظات ال�
  * In the first bullet, `(IJ) ∥ (BC)` carries a printed red underline; the
  * underline is preserved via `\underline{(IJ) \parallel (BC)}`.
  */
-export const L12_Q19_STUDENT_1 =
-  '$\\underline{(IJ) \\parallel (BC)}$، إذن $(IJ) \\parallel (BD)$';
+export const L12_Q19_STUDENT_1 = '$\\underline{(IJ) \\parallel (BC)}$، إذن $(IJ) \\parallel (BD)$';
 export const L12_Q19_STUDENT_2 =
   '$B$ هي منتصف $[IK]$ و $(IJ) \\parallel (BD)$، إذن $D$ هي منتصف $[JK]$';
 
@@ -194,13 +188,9 @@ export const L12_Q19_STUDENT_2 =
  * trailing period; remark 2 ends with a period).
  */
 export const L12_Q19_REMARK_1 = 'هذا ليس من معطيات النص';
-export const L12_Q19_REMARK_2 =
-  'جيد، ولكن عليك أن تذكر في أي مثلث تعمل.';
+export const L12_Q19_REMARK_2 = 'جيد، ولكن عليك أن تذكر في أي مثلث تعمل.';
 
-export const L12_Q19_GRADER_REMARKS: readonly string[] = [
-  L12_Q19_REMARK_1,
-  L12_Q19_REMARK_2,
-];
+export const L12_Q19_GRADER_REMARKS: readonly string[] = [L12_Q19_REMARK_1, L12_Q19_REMARK_2];
 
 /* ========================================================================== */
 /*  Questions 20–27                                                           */
@@ -222,8 +212,7 @@ export const L12_TITLE_Q20 = 'تحليل مخطط الإثبات';
 export const L12_Q20_STEM =
   "$ABC$ مثلث قائم في $A$. النقطة $A'$ هي منتصف $[BC]$ والنقطة $B'$ هي منتصف $[AC]$ و $C'$ هي منتصف $[AB]$. ما نوع الرباعي $AB'A'C'$؟ حقِّقْ إجابتك.";
 export const L12_Q20_ITEM_1 = 'ما هي معطيات هذا النص؟';
-export const L12_Q20_ITEM_2 =
-  'ارسم شكلاً يتفق مع النص وثبت عليه رموزاً دالة على معطيات النص.';
+export const L12_Q20_ITEM_2 = 'ارسم شكلاً يتفق مع النص وثبت عليه رموزاً دالة على معطيات النص.';
 export const L12_Q20_ITEM_3 =
   "إجابة من النمط « $AB'A'C'$ هو مستطيل » هل هي مرضية بالنسبة لما هو مطلوب؟";
 export const L12_Q20_ITEM_4 = 'إليك طريقة للتحقق من إجابتك:';
@@ -268,16 +257,12 @@ export const L12_Q22_ADVICE_4 = 'أنجز الحل بلغة سليمة.';
 
 export const L12_TITLE_Q23 = 'محور قطعة مستقيمة';
 
-export const L12_Q23_ITEM_1 =
-  'ارسم قطعة مستقيمة $[AB]$ طولها $6\\ cm$، ثم ارسم محورها $(d)$.';
-export const L12_Q23_ITEM_2 =
-  "ارسم المستقيم $(d')$ ماراً بالنقطة $B$ وموازياً المستقيم $(d)$.";
-export const L12_Q23_ITEM_3 =
-  "وضِّعْ النقطة $E$ على المستقيم $(d')$ بحيث يكون $BE = 7\\ cm$.";
+export const L12_Q23_ITEM_1 = 'ارسم قطعة مستقيمة $[AB]$ طولها $6\\ cm$، ثم ارسم محورها $(d)$.';
+export const L12_Q23_ITEM_2 = "ارسم المستقيم $(d')$ ماراً بالنقطة $B$ وموازياً المستقيم $(d)$.";
+export const L12_Q23_ITEM_3 = "وضِّعْ النقطة $E$ على المستقيم $(d')$ بحيث يكون $BE = 7\\ cm$.";
 export const L12_Q23_ITEM_4 = 'ارمز إلى نقطة تقاطع المستقيمين $(d)$ و $(AE)$ بالرمز $M$.';
 export const L12_Q23_ITEM_5 = 'أثبت أنَّ $M$ هي منتصف القطعة المستقيمة $[AE]$.';
-export const L12_Q23_ITEM_6 =
-  'لتكن $N$ منتصف القطعة المستقيمة $[AB]$. احسب مساحة المثلث $AMN$.';
+export const L12_Q23_ITEM_6 = 'لتكن $N$ منتصف القطعة المستقيمة $[AB]$. احسب مساحة المثلث $AMN$.';
 
 /* -------------------------------------------------------------------------- */
 /*  Question 24                                                                  */
@@ -288,8 +273,7 @@ export const L12_TITLE_Q24 = 'ارتفاع ومحور';
 export const L12_Q24_STEM =
   'في الشكل المرافق: $[AH]$ ارتفاع للمثلث $ABC$، $I$ و $J$ هما على التوالي منتصفا $[AB]$ و $[AC]$، والمستقيم $(IJ)$ يقطع $[AH]$ في $K$.';
 export const L12_Q24_ITEM_1 = 'أثبت أنَّ $K$ هي منتصف $[AH]$.';
-export const L12_Q24_ITEM_2 =
-  'أثبت أنَّ المستقيم $(IJ)$ هو محور القطعة المستقيمة $[AH]$.';
+export const L12_Q24_ITEM_2 = 'أثبت أنَّ المستقيم $(IJ)$ هو محور القطعة المستقيمة $[AH]$.';
 
 /* -------------------------------------------------------------------------- */
 /*  Question 25                                                                  */
@@ -312,8 +296,7 @@ export const L12_TITLE_Q26 = 'محيط ومساحة مثلث';
 export const L12_Q26_STEM =
   'في الشكل المرافق: $(MN)$ و $(AC)$ متوازيان و $[AH] \\perp [BC]$. $BN = 3\\ cm$ و $BM = 2.4\\ cm$ و $AB = 5\\ cm$ و $MN = 1.8\\ cm$.';
 export const L12_Q26_ITEM_1 = 'احسب محيط المثلث $ABC$.';
-export const L12_Q26_ITEM_2 =
-  '$AH = 3\\ cm$، احسب مساحة المثلث $ABC$، ثم مساحة المثلث $BMN$.';
+export const L12_Q26_ITEM_2 = '$AH = 3\\ cm$، احسب مساحة المثلث $ABC$، ثم مساحة المثلث $BMN$.';
 
 /* -------------------------------------------------------------------------- */
 /*  Question 27                                                                  */
@@ -322,12 +305,9 @@ export const L12_Q26_ITEM_2 =
 export const L12_TITLE_Q27 = 'استعمال مجاهيل';
 
 export const L12_Q27_ITEM_1 = 'احسب $FE$ بدلالة $x$ و $FG$ بدلالة $y$.';
-export const L12_Q27_ITEM_2 =
-  'طبق مبرهنة « النسب المتساوية الثلاث » على المثلثين $FTS$ و $FGE$.';
-export const L12_Q27_ITEM_3 =
-  'استنتج أنَّ $5(9 + x) = 72$، ثم احسب قيمة $x$.';
-export const L12_Q27_ITEM_4 =
-  'احسب قيمة $y$، ثم استنتج أنَّ المثلث $FGE$ هو متساوي الساقين.';
+export const L12_Q27_ITEM_2 = 'طبق مبرهنة « النسب المتساوية الثلاث » على المثلثين $FTS$ و $FGE$.';
+export const L12_Q27_ITEM_3 = 'استنتج أنَّ $5(9 + x) = 72$، ثم احسب قيمة $x$.';
+export const L12_Q27_ITEM_4 = 'احسب قيمة $y$، ثم استنتج أنَّ المثلث $FGE$ هو متساوي الساقين.';
 
 /* -------------------------------------------------------------------------- */
 /*  Every printed prompt of the set, in printed order                           */

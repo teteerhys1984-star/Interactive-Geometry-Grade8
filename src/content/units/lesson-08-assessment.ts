@@ -106,9 +106,7 @@ export const lesson08Assessment: AssessmentInput = {
       type: 'multiple-choice',
       origin: 'authored',
       skill: 'تحديد الضلع الموازي',
-      prompt: p(
-        'في مثلث $ABC$، المستقيم المار بمنتصفي الضلعين $[AB]$ و$[AC]$ يوازي أي ضلع؟',
-      ),
+      prompt: p('في مثلث $ABC$، المستقيم المار بمنتصفي الضلعين $[AB]$ و$[AC]$ يوازي أي ضلع؟'),
       choices: [
         choice('l8-q05-a', 'الضلع $[AB]$.'),
         choice('l8-q05-b', 'الضلع $[AC]$.'),
@@ -197,9 +195,7 @@ export const lesson08Assessment: AssessmentInput = {
       type: 'multiple-choice',
       origin: 'authored',
       skill: 'طبيعة الرباعي الناتج',
-      prompt: p(
-        'في السؤال السابق، ما نوع الرباعي $EFGH$؟ اختر الوصف الأدقّ الذي يثبته البرهان.',
-      ),
+      prompt: p('في السؤال السابق، ما نوع الرباعي $EFGH$؟ اختر الوصف الأدقّ الذي يثبته البرهان.'),
       choices: [
         choice('l8-q10-a', 'مربع، لأنَّ المستطيل $ABCD$ أضلاعه متساوية.'),
         choice('l8-q10-b', 'معيّن، لأنَّ أضلاعه الأربعة متساوية ولا يلزم أن تكون زواياه قائمة.'),
@@ -233,9 +229,7 @@ export const lesson08Assessment: AssessmentInput = {
       type: 'multiple-choice',
       origin: 'authored',
       skill: 'شروط انطباق المبرهنة',
-      prompt: p(
-        'أي مجموعة معطيات لا تسمح بتطبيق مبرهنة منتصفَي ضلعين في المثلث $ABC$؟',
-      ),
+      prompt: p('أي مجموعة معطيات لا تسمح بتطبيق مبرهنة منتصفَي ضلعين في المثلث $ABC$؟'),
       choices: [
         choice('l8-q12-a', '$M$ منتصف $[AB]$ و$N$ منتصف $[AC]$.'),
         choice('l8-q12-b', '$M$ منتصف $[AB]$، والنقطة $N$ على $[AC]$ بحيث $AN \\neq NC$.'),

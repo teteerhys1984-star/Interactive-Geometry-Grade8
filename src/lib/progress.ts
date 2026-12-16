@@ -108,3 +108,90 @@ export function resetProgress(): ProgressState {
 export function isLessonCompleted(state: ProgressState, lessonId: string): boolean {
   return state.lessons[lessonId]?.completed ?? false;
 }
+
+/**
+ * ============================================================================
+ *  BACKUP FILE — export / import (P3-10)
+ * ============================================================================
+ *
+ *  Progress is per-browser, so moving it between machines (or keeping a copy
+ *  before clearing site data) needs a plain file. The backup is a self
+ *  describing JSON envelope: it names the course and the format version, so a
+ *  future format can refuse an old file loudly instead of corrupting the
+ *  stored state.
+ */
+export const BACKUP_FORMAT = 'geometry-g8/progress';
+export const BACKUP_VERSION = 1;
+
+export interface ProgressBackup {
+  format: typeof BACKUP_FORMAT;
+  version: number;
+  exportedAt: string;
+  state: ProgressState;
+}
+
+/** A downloadable backup of the current browser's progress. */
+export function exportProgress(now: Date = new Date()): string {
+  const backup: ProgressBackup = {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    exportedAt: now.toISOString(),
+    state: loadProgress(),
+  };
+  return `${JSON.stringify(backup, null, 2)}\n`;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Accepts only well-typed lesson entries; anything else is dropped, not trusted. */
+function sanitizeState(raw: unknown): ProgressState {
+  if (!isRecord(raw)) return { ...emptyState };
+  const lessons: Record<string, LessonProgress> = {};
+  if (isRecord(raw.lessons)) {
+    for (const [lessonId, entry] of Object.entries(raw.lessons)) {
+      if (!isRecord(entry)) continue;
+      const stepIds = Array.isArray(entry.completedStepIds)
+        ? entry.completedStepIds.filter((id): id is string => typeof id === 'string')
+        : [];
+      lessons[lessonId] = {
+        completedStepIds: [...new Set(stepIds)],
+        completed: entry.completed === true,
+        updatedAt: typeof entry.updatedAt === 'number' ? entry.updatedAt : Date.now(),
+      };
+    }
+  }
+  const assessmentScores: Record<string, number> = {};
+  if (isRecord(raw.assessmentScores)) {
+    for (const [assessmentId, score] of Object.entries(raw.assessmentScores)) {
+      if (typeof score !== 'number' || !Number.isFinite(score)) continue;
+      assessmentScores[assessmentId] = Math.min(100, Math.max(0, Math.round(score)));
+    }
+  }
+  return { lessons, assessmentScores };
+}
+
+export type ImportResult = { ok: true; state: ProgressState } | { ok: false; error: string };
+
+/**
+ * Restores progress from a backup file. The stored state is replaced only when
+ * the whole file is valid; a malformed file leaves the current progress alone.
+ */
+export function importProgress(raw: string): ImportResult {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: 'الملف ليس JSON صالحاً.' };
+  }
+  if (!isRecord(parsed) || parsed.format !== BACKUP_FORMAT) {
+    return { ok: false, error: 'الملف ليس نسخة احتياطية من تقدّم هذه المنصة.' };
+  }
+  if (parsed.version !== BACKUP_VERSION) {
+    return { ok: false, error: `إصدار غير مدعوم (${String(parsed.version)}).` };
+  }
+  const state = sanitizeState(parsed.state);
+  saveProgress(state);
+  return { ok: true, state };
+}

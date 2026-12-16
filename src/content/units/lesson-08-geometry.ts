@@ -45,10 +45,7 @@ export const distance = (a: XY, b: XY): number => length(sub(b, a));
 export const midpoint = (a: XY, b: XY): XY => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
 /** Image of `p` under the central symmetry of centre `centre`. */
-export const symmetric = (p: XY, centre: XY): XY => [
-  2 * centre[0] - p[0],
-  2 * centre[1] - p[1],
-];
+export const symmetric = (p: XY, centre: XY): XY => [2 * centre[0] - p[0], 2 * centre[1] - p[1]];
 
 export const rad = (degrees: number): number => (degrees * Math.PI) / 180;
 export const degrees = (radians: number): number => (radians * 180) / Math.PI;
@@ -304,7 +301,8 @@ export const page33TrainSemicircle = {
 
 const rectangleCentre: XY = [5.5, 5];
 const rectangleRadius = 3;
-const rectangleCorner = (angle: number): XY => add(rectangleCentre, direction(angle, rectangleRadius));
+const rectangleCorner = (angle: number): XY =>
+  add(rectangleCentre, direction(angle, rectangleRadius));
 
 const rectangleA = rectangleCorner(150);
 const rectangleB = rectangleCorner(30);

@@ -7,7 +7,7 @@ import { getLesson } from '@/content/registry';
 import type { ContentBlock } from '@/content/schema';
 
 const lesson = getLesson('lesson-05-unit-one-exercises')!.lesson;
-const REVEAL = 'حاول أولاً، ثم اكشف التحليل والحل';
+const REVEAL = 'حاول أولاً، ثم اكشف الحل والتحقق';
 
 function renderAt(route: string) {
   return render(
@@ -52,16 +52,19 @@ describe('Lesson 5 batch one — two printed cards, exact scope and flow', () =>
     });
   });
 
-  it('keeps all ten worked solutions of Question 1 hidden until the learner asks', async () => {
+  it('keeps the ten worked solutions of Question 1 behind one reveal', async () => {
     const user = userEvent.setup();
     const index = lesson.steps.findIndex((s) => s.id === 'exercise-q1');
     renderAt(`/lesson/${lesson.id}/step/${index + 1}`);
+    // P2-6: a single worked card per printed question carries all ten sub-parts,
+    // so the learner asks once instead of opening ten separate drawers.
     const reveals = screen.getAllByRole('button', { name: REVEAL });
-    expect(reveals).toHaveLength(10);
+    expect(reveals).toHaveLength(1);
     expect(document.body.textContent).not.toContain('الإجابة الصحيحة هي ③:');
-    // Reveal the fourth printed case (المساحة تحت الانسحاب).
-    await user.click(reveals[3]!);
+    await user.click(reveals[0]!);
+    // Every printed sub-part is answered after the single reveal, in order.
     expect(document.body.textContent).toContain('الإجابة الصحيحة هي ③:');
+    expect(document.body.textContent).toContain('الإجابة الصحيحة هي ①:');
   });
 
   it('keeps the two corrected source figures faithful to image 4', async () => {
@@ -78,7 +81,7 @@ describe('Lesson 5 batch one — two printed cards, exact scope and flow', () =>
     expect(svgs[1]!.querySelectorAll('polyline')).toHaveLength(2);
     expect(svgs[1]!.querySelectorAll('line')).toHaveLength(2);
 
-    await user.click(screen.getAllByRole('button', { name: REVEAL })[0]!);
+    await user.click(screen.getByRole('button', { name: REVEAL }));
     expect(document.body.textContent).toContain('غير موافق؛ العبارة خاطئة.');
     view.unmount();
   });

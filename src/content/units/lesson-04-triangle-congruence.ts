@@ -235,10 +235,7 @@ export const lesson04: LessonInput = {
       kicker: 'تحقّق من فهمك',
       title: 'برهن أن المثلثين طبوقان',
       source: { page: 19, locator: 'تحقّق من فهمك' },
-      blocks: [
-        block(fig19Check),
-        { type: 'questionGroup', items: [{ text: L4_CHECK_QUESTION }] },
-      ],
+      blocks: [block(fig19Check), { type: 'questionGroup', items: [{ text: L4_CHECK_QUESTION }] }],
     },
 
     /* ── شرح المنصّة — برهان المستطيل ─────────────────────────────────── */

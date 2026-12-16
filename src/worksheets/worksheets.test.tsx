@@ -211,9 +211,7 @@ describe('School Worksheets («أوراق عمل مدرسية») — Navigation 
 
   it('renders the WorksheetsPage catalog and navigates to the worksheet detail page', () => {
     renderAt(routes.worksheets());
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'أوراق عمل مدرسية' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'أوراق عمل مدرسية' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'ورقة عمل الوحدة الأولى هندسة' }),
     ).toBeInTheDocument();

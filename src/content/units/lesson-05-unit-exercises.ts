@@ -27,9 +27,6 @@ const Q2_STEM = 'هل أنت موافق أم لا على ما يرد في الن
 /** Printed sub-part labels of each main question, in source order. */
 const PRINTED_LABELS = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠'];
 
-/** Shared reveal control label — the rendering test relies on it. */
-const REVEAL_LABEL = 'حاول أولاً، ثم اكشف التحليل والحل';
-
 type Source = typeof SOURCE_1;
 interface Exercise {
   id: string;
@@ -484,9 +481,9 @@ export const lesson05ExerciseTwo: Exercise[] = [
  * الحلّ المشروح للسؤال الرئيس كاملاً، بنموذج الوحدة الأولى الموحّد:
  * سجلّ واحد لكل سؤال يبني بطاقة التلميذ ودفتر المعلّم معاً.
  *
- * الفرق بين هذه البطاقة والتحليل المطبوع لكل فقرة: التحليل يشرح «كيف نقرأ
- * الفقرة»، والبطاقة تجمع الفقرات العشر في حلٍّ واحد قابل للكشف بعد المحاولة،
- * كما في السؤال 3 وما بعده من تمارين الوحدة.
+ * سطحان فقط لكل سؤال: بطاقة السؤال (هذا السجلّ) وبطاقة تحليل الفقرة التي تحمل
+ * المعطيات والمطلوب وفكرة البداية. أما الخطوات والنتيجة والتحقق والخطأ الشائع
+ * فتُكتب مرة واحدة هنا، ولا تُكرَّر في تحليل الفقرة.
  */
 const branchOf = (ex: Exercise, label: string): BranchSolution => ({
   label,
@@ -501,11 +498,11 @@ const branchOf = (ex: Exercise, label: string): BranchSolution => ({
 
 /** الحلّ المشروح للسؤال 1: عشر فقرات اختيار من متعدد. */
 export const unit01QuestionOneWorked: WorkedSolution = {
-  rule:
-    'الانسحاب تحويل يحافظ على الأطوال والزوايا والمساحات والتوازي والاتجاه، ولا يغيّر الشكل؛ أما التناظر المركزي والتناظر المحوري فقد يقلبان الاتجاه، وتحويلات أخرى تغيّر القياس.',
-  why:
-    'فقرات السؤال العشر كلها أحكام على صورة شكل أو نقطة أو قطعة؛ والمطلوب في كل فقرة تمييز ما يحفظه التحويل وما لا يحفظه، أو استنتاج صورة نقطة من معطى التنصيف والاستقامة.',
-  branches: lesson05ExerciseOne.map((exercise, index) => branchOf(exercise, PRINTED_LABELS[index] ?? exercise.number)),
+  rule: 'الانسحاب تحويل يحافظ على الأطوال والزوايا والمساحات والتوازي والاتجاه، ولا يغيّر الشكل؛ أما التناظر المركزي والتناظر المحوري فقد يقلبان الاتجاه، وتحويلات أخرى تغيّر القياس.',
+  why: 'فقرات السؤال العشر كلها أحكام على صورة شكل أو نقطة أو قطعة؛ والمطلوب في كل فقرة تمييز ما يحفظه التحويل وما لا يحفظه، أو استنتاج صورة نقطة من معطى التنصيف والاستقامة.',
+  branches: lesson05ExerciseOne.map((exercise, index) =>
+    branchOf(exercise, PRINTED_LABELS[index] ?? exercise.number),
+  ),
   result:
     'اختيار واحد صحيح في كل فقرة من الفقرات العشر، وكل اختيار يعود إلى خاصية محفوظة بالتحويل (أو غير محفوظة فيه)، لا إلى شكل الرسم.',
   verify:
@@ -516,11 +513,11 @@ export const unit01QuestionOneWorked: WorkedSolution = {
 
 /** الحلّ المشروح للسؤال 2: تسع عبارات تُقبل أو تُرفض مع الشرح. */
 export const unit01QuestionTwoWorked: WorkedSolution = {
-  rule:
-    'الانسحاب يحفظ الأطوال والزوايا والمساحات والتوازي: فصورة قطعة تقايسها وتوازيها، وصورة مستقيم توازيه، وصورة دائرة دائرةٌ نصف قطرها نفسه. والتناظر المركزي يجعل مركزه منتصف القطعة الواصلة بين النقطة وصورتها.',
-  why:
-    'كل عبارة تحوّل خاصية محفوظة إلى حكم عام، أو تضيف شرطاً زائداً (مثل «انسحاب واحد فقط»)؛ فالفحص يقوم على الخاصية نفسها لا على الرسم.',
-  branches: lesson05ExerciseTwo.map((exercise, index) => branchOf(exercise, PRINTED_LABELS[index] ?? exercise.number)),
+  rule: 'الانسحاب يحفظ الأطوال والزوايا والمساحات والتوازي: فصورة قطعة تقايسها وتوازيها، وصورة مستقيم توازيه، وصورة دائرة دائرةٌ نصف قطرها نفسه. والتناظر المركزي يجعل مركزه منتصف القطعة الواصلة بين النقطة وصورتها.',
+  why: 'كل عبارة تحوّل خاصية محفوظة إلى حكم عام، أو تضيف شرطاً زائداً (مثل «انسحاب واحد فقط»)؛ فالفحص يقوم على الخاصية نفسها لا على الرسم.',
+  branches: lesson05ExerciseTwo.map((exercise, index) =>
+    branchOf(exercise, PRINTED_LABELS[index] ?? exercise.number),
+  ),
   result:
     'الحكم في كل عبارة مبني على خاصية الانسحاب أو التناظر المركزي، مع رفض الشروط الزائدة التي لا يفرضها التعريف.',
   verify:
@@ -539,40 +536,6 @@ function teachingBlocks(ex: Exercise, label: string): ContentBlock[] {
         { type: 'paragraph', text: `المعطيات: ${ex.given}` },
         { type: 'paragraph', text: `المطلوب: ${ex.required}` },
         { type: 'paragraph', text: `فكرة البداية: ${ex.idea}` },
-      ],
-    },
-    {
-      type: 'teaching',
-      variant: 'why',
-      title: `حل الفقرة ${label} خطوة بخطوة`,
-      collapsible: true,
-      revealLabel: REVEAL_LABEL,
-      blocks: [
-        { type: 'paragraph', text: `القاعدة: ${ex.rule}` },
-        { type: 'paragraph', text: `لماذا تنطبق؟ ${ex.why}` },
-        { type: 'list', ordered: true, items: ex.steps },
-        {
-          type: 'callout',
-          variant: 'note',
-          title: 'النتيجة',
-          blocks: [{ type: 'paragraph', text: ex.result }],
-        },
-        {
-          type: 'callout',
-          variant: 'hint',
-          title: 'تحقّق',
-          blocks: [{ type: 'paragraph', text: ex.verify }],
-        },
-        ...(ex.warning
-          ? [
-              {
-                type: 'teaching' as const,
-                variant: 'pitfall',
-                title: 'انتبه',
-                blocks: [{ type: 'paragraph' as const, text: ex.warning }],
-              },
-            ]
-          : []),
       ],
     },
   ];

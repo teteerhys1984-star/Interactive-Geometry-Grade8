@@ -1,26 +1,27 @@
+import { Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Footer, Header } from '@/components/layout';
 import { routePatterns } from '@/lib/routes';
 import {
-  AssessmentPage,
-  CompletionPage,
-  HomePage,
-  LessonOutlinePage,
-  LessonStepPage,
-  NotFoundPage,
-  SubjectPage,
-  TeacherLessonPage,
-  TeacherPage,
-  TestRunnerPage,
-  TestSolutionDetailPage,
-  TestSolutionsIndexPage,
-  TestsPage,
-  UnitPage,
-  WorksheetDetailPage,
-  WorksheetsPage,
-  WorksheetSolutionsIndexPage,
-  WorksheetSolutionDetailPage,
-} from '@/routes';
+  AssessmentPageRoute,
+  CompletionPageRoute,
+  HomePageRoute,
+  LessonOutlinePageRoute,
+  LessonStepPageRoute,
+  NotFoundPageRoute,
+  SubjectPageRoute,
+  TeacherLessonPageRoute,
+  TeacherPageRoute,
+  TestRunnerPageRoute,
+  TestSolutionDetailPageRoute,
+  TestSolutionsIndexPageRoute,
+  TestsPageRoute,
+  UnitPageRoute,
+  WorksheetDetailPageRoute,
+  WorksheetSolutionDetailPageRoute,
+  WorksheetSolutionsIndexPageRoute,
+  WorksheetsPageRoute,
+} from '@pages';
 import { ScrollToTop } from './ScrollToTop';
 import { ErrorBoundary } from './ErrorBoundary';
 import styles from './App.module.css';
@@ -46,32 +47,43 @@ export function App() {
       <ScrollToTop />
       <main id="main" className={styles.main}>
         <ErrorBoundary>
-          <Routes>
-            <Route path={routePatterns.home} element={<HomePage />} />
-            <Route path={routePatterns.subject} element={<SubjectPage />} />
-            <Route path={routePatterns.unit} element={<UnitPage />} />
-            <Route path={routePatterns.lesson} element={<LessonOutlinePage />} />
-            <Route path={routePatterns.lessonStep} element={<LessonStepPage />} />
-            <Route path={routePatterns.lessonCompletion} element={<CompletionPage />} />
-            <Route path={routePatterns.assessment} element={<AssessmentPage />} />
-            <Route path={routePatterns.teacher} element={<TeacherPage />} />
-            <Route path={routePatterns.teacherLesson} element={<TeacherLessonPage />} />
-            <Route path={routePatterns.tests} element={<TestsPage />} />
-            <Route path={routePatterns.test} element={<TestRunnerPage />} />
-            <Route path={routePatterns.testSolutions} element={<TestSolutionsIndexPage />} />
-            <Route path={routePatterns.testSolutionSet} element={<TestSolutionDetailPage />} />
-            <Route path={routePatterns.worksheets} element={<WorksheetsPage />} />
-            <Route path={routePatterns.worksheet} element={<WorksheetDetailPage />} />
-            <Route
-              path={routePatterns.worksheetSolutions}
-              element={<WorksheetSolutionsIndexPage />}
-            />
-            <Route
-              path={routePatterns.worksheetSolutionSet}
-              element={<WorksheetSolutionDetailPage />}
-            />
-            <Route path={routePatterns.notFound} element={<NotFoundPage />} />
-          </Routes>
+          <Suspense
+            fallback={
+              <p className="route-loading" role="status">
+                جارٍ فتح الصفحة…
+              </p>
+            }
+          >
+            <Routes>
+              <Route path={routePatterns.home} element={<HomePageRoute />} />
+              <Route path={routePatterns.subject} element={<SubjectPageRoute />} />
+              <Route path={routePatterns.unit} element={<UnitPageRoute />} />
+              <Route path={routePatterns.lesson} element={<LessonOutlinePageRoute />} />
+              <Route path={routePatterns.lessonStep} element={<LessonStepPageRoute />} />
+              <Route path={routePatterns.lessonCompletion} element={<CompletionPageRoute />} />
+              <Route path={routePatterns.assessment} element={<AssessmentPageRoute />} />
+              <Route path={routePatterns.teacher} element={<TeacherPageRoute />} />
+              <Route path={routePatterns.teacherLesson} element={<TeacherLessonPageRoute />} />
+              <Route path={routePatterns.tests} element={<TestsPageRoute />} />
+              <Route path={routePatterns.test} element={<TestRunnerPageRoute />} />
+              <Route path={routePatterns.testSolutions} element={<TestSolutionsIndexPageRoute />} />
+              <Route
+                path={routePatterns.testSolutionSet}
+                element={<TestSolutionDetailPageRoute />}
+              />
+              <Route path={routePatterns.worksheets} element={<WorksheetsPageRoute />} />
+              <Route path={routePatterns.worksheet} element={<WorksheetDetailPageRoute />} />
+              <Route
+                path={routePatterns.worksheetSolutions}
+                element={<WorksheetSolutionsIndexPageRoute />}
+              />
+              <Route
+                path={routePatterns.worksheetSolutionSet}
+                element={<WorksheetSolutionDetailPageRoute />}
+              />
+              <Route path={routePatterns.notFound} element={<NotFoundPageRoute />} />
+            </Routes>
+          </Suspense>
         </ErrorBoundary>
       </main>
       <Footer />

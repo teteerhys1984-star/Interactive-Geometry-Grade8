@@ -18,8 +18,12 @@ import styles from './AssessmentPage.module.css';
  *
  * Grading happens entirely in the browser; there is no server.
  *
- * IMPORTANT: teacher explanations (`question.explanation`) are NEVER rendered
- * here. They exist only in the Teacher Area, behind the passphrase gate.
+ * The platform is used by the teacher alone: students never sign in and never
+ * reach this page. Therefore the worked explanation of every question
+ * (`question.explanation`) is rendered in full — beside the question before the
+ * attempt, and beside each answer in the result review. Retrying is always
+ * allowed; the note under the review makes clear that a retry after reading an
+ * explanation is practice, not a fresh measurement.
  */
 export function AssessmentPage() {
   const { scopeId } = useParams();
@@ -111,11 +115,19 @@ export function AssessmentPage() {
                 {outcome.question.skill ?? 'سؤال'}
                 {!outcome.answered ? ' — لم تُجب' : ''}
               </span>
+              {outcome.question.explanation?.length ? (
+                <div className={styles.reviewExplanation}>
+                  <Blocks blocks={outcome.question.explanation} />
+                </div>
+              ) : null}
             </li>
           ))}
         </ol>
 
-        <p className={styles.noKey}>الحلول التفصيلية متاحة للمعلّم فقط في منطقة المعلّم.</p>
+        <p className={styles.noKey}>
+          كل سؤال في هذه القائمة مرفق بشرحه الكامل أسفله. إعادة المحاولة بعد قراءة الشرح تدريبٌ لا
+          قياس، فاعتمد نتيجة المحاولة الأولى حين تريد قياس المستوى.
+        </p>
 
         <div className={styles.resultActions}>
           <button
@@ -210,6 +222,13 @@ export function AssessmentPage() {
               </label>
             ))}
           </div>
+        ) : null}
+
+        {question.explanation?.length ? (
+          <section className={styles.explanation} aria-label="شرح السؤال">
+            <h3 className={styles.explanationTitle}>الشرح</h3>
+            <Blocks blocks={question.explanation} />
+          </section>
         ) : null}
 
         {question.type === 'numeric' ? (

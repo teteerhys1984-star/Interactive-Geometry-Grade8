@@ -19,10 +19,7 @@ import {
 import { UnitTwoExercisesFigure } from './UnitTwoExercisesFigure';
 
 const stylesheet = readFileSync(
-  join(
-    process.cwd(),
-    'src/components/diagram/renderers/UnitTwoExercisesFigure.module.css',
-  ),
+  join(process.cwd(), 'src/components/diagram/renderers/UnitTwoExercisesFigure.module.css'),
   'utf-8',
 );
 

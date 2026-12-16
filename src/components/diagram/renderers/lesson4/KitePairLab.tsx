@@ -30,7 +30,9 @@ export function KitePairLab({ spec }: { spec: InteractiveDiagram }) {
 
   const correctPicks = options.filter((option) => option.answer);
   const hits = correctPicks.filter((option) => chosen.includes(option.id)).length;
-  const falsePicks = options.filter((option) => !option.answer && chosen.includes(option.id)).length;
+  const falsePicks = options.filter(
+    (option) => !option.answer && chosen.includes(option.id),
+  ).length;
 
   return (
     <section className={styles.lab} aria-label={plainText(spec.alt)} dir="rtl">
@@ -38,9 +40,7 @@ export function KitePairLab({ spec }: { spec: InteractiveDiagram }) {
         <div>
           <p className={styles.eyebrow}>تدرّب · التمرين ① — صفحة ١٩</p>
           <h3 className={styles.title}>
-            <RichText
-              text={readText(spec.params.title, 'أزواج المثلثات في الطائرة الورقية')}
-            />
+            <RichText text={readText(spec.params.title, 'أزواج المثلثات في الطائرة الورقية')} />
           </h3>
         </div>
         <span className={styles.badge}>رسم تعليمي</span>
@@ -83,15 +83,17 @@ export function KitePairLab({ spec }: { spec: InteractiveDiagram }) {
         <div className={styles.tasks} role="status">
           <div className={styles.card}>
             <p>
-              <strong>المراجعة:</strong>{' '}
-              <LtrIsolate>{`${hits}/${correctPicks.length}`}</LtrIsolate> من الأزواج الصحيحة،
-              و<LtrIsolate>{falsePicks}</LtrIsolate> اختياراً غير صحيح.
+              <strong>المراجعة:</strong> <LtrIsolate>{`${hits}/${correctPicks.length}`}</LtrIsolate>{' '}
+              من الأزواج الصحيحة، و<LtrIsolate>{falsePicks}</LtrIsolate> اختياراً غير صحيح.
             </p>
             <ul className={styles.reviewList}>
               {options
                 .filter((option) => chosen.includes(option.id))
                 .map((option) => (
-                  <li key={option.id} className={option.answer ? styles.cardCorrect : styles.cardWrong}>
+                  <li
+                    key={option.id}
+                    className={option.answer ? styles.cardCorrect : styles.cardWrong}
+                  >
                     <p>
                       <RichText text={option.label} /> —{' '}
                       {option.answer ? 'زوج متطابق.' : 'ليس زوجاً متطابقاً.'}

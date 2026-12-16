@@ -72,7 +72,8 @@ export const fig12bQ1Thales: InteractiveDiagram = {
   id: 'fig-u2-q1-thales-triangle',
   renderer: 'unit-two-exercises-figure',
   alt: 'المثلث $NAB$ ورأسه $N$ في الأعلى، و$M$ على $[AN]$ و$P$ على $[BN]$، والقطعة $[MP]$ موازية لـ $[AB]$، وتُطبع الأطوال الحمراء $2$ على $[NM]$ و$4$ على $[MA]$ و$1.8$ على $[NP]$ و$1.2$ تحت $[MP]$.',
-  caption: 'الشكل المرافق للبندين ④ و⑤ من السؤال 1 — مرسوم بمقياس في المصدر والأطوال المطبوعة بالأحمر هي المعطيات.',
+  caption:
+    'الشكل المرافق للبندين ④ و⑤ من السؤال 1 — مرسوم بمقياس في المصدر والأطوال المطبوعة بالأحمر هي المعطيات.',
   source: batch1Source(1),
   params: { scenario: 'q1-thales-triangle' },
 };
@@ -84,7 +85,8 @@ export const fig12bQ2Circles: InteractiveDiagram = {
   id: 'fig-u2-q2-circles',
   renderer: 'unit-two-exercises-figure',
   alt: "دائرتان $\\mathcal{C}$ و$\\mathcal{C}'$ مركزاهما على التوالي $O$ و$O'$، تتقاطعان في $A$، و$(AO)$ يقطع $\\mathcal{C}$ في $B$، و$(AO')$ يقطع $\\mathcal{C}'$ في $B'$، مع إشارة تعيين المركز عند كلٍّ من $O$ و$O'$.",
-  caption: 'رسم مطبوع مُعاد بناؤه — الدائرتان متقاطعتان في $A$، والقطعتان $[AB]$ و$[AB\']$ قطران فيهما يمران بـ $O$ و$O\'$.',
+  caption:
+    "رسم مطبوع مُعاد بناؤه — الدائرتان متقاطعتان في $A$، والقطعتان $[AB]$ و$[AB']$ قطران فيهما يمران بـ $O$ و$O'$.",
   source: batch1Source(2),
   params: { scenario: 'q2-circles' },
 };
@@ -159,7 +161,8 @@ export const fig12bQ6: InteractiveDiagram = {
   id: 'fig-u2-q6-parallelogram',
   renderer: 'unit-two-exercises-figure',
   alt: 'متوازي الأضلاع $ABCD$ مرسوم بالأزرق، و$O$ مركزه عند تقاطع قطريه $AC$ و$DB$ المرسومين بالأسود، و$E$ على امتداد $[DC]$ بالأسود بحيث تكون $C$ منتصف $[DE]$، والقطعة $[BE]$ سوداء.',
-  caption: 'رسم مطبوع مُعاد بناؤه — $C$ هي منتصف $[DE]$ كما يذكر النص، ومتوازي الأضلاع أزرق بينما القطران و$[CE]$ و$[BE]$ بالأسود.',
+  caption:
+    'رسم مطبوع مُعاد بناؤه — $C$ هي منتصف $[DE]$ كما يذكر النص، ومتوازي الأضلاع أزرق بينما القطران و$[CE]$ و$[BE]$ بالأسود.',
   source: batch1Source(6),
   params: { scenario: 'q6-parallelogram' },
 };
@@ -219,7 +222,8 @@ export const fig12bQ14: InteractiveDiagram = {
   id: 'fig-u2-q14-triangle',
   renderer: 'unit-two-exercises-figure',
   alt: 'المثلث $ABC$ مرسوم بالأزرق، و$D$ منتصف $[BC]$ بعلامتَي تساوٍ مزدوجتين سوداوين، و$M$ منتصف $[AD]$ بعلامتَي تساوٍ مفردتين سوداوين، و$[FC]$ سوداء تمر بـ $M$، و$[ED]$ سوداء، ورأس سهم أسود على كلٍّ منهما علامة للتوازي.',
-  caption: 'رسم مطبوع مُعاد بناؤه — $D$ و$M$ منتصفا $[BC]$ و$[AD]$ كما يذكر النص، وسهما التوازي المطبوعان على $[FC]$ و$[ED]$.',
+  caption:
+    'رسم مطبوع مُعاد بناؤه — $D$ و$M$ منتصفا $[BC]$ و$[AD]$ كما يذكر النص، وسهما التوازي المطبوعان على $[FC]$ و$[ED]$.',
   source: batch1Source(14),
   params: { scenario: 'q14-triangle' },
 };

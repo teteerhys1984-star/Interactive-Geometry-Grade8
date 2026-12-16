@@ -10,15 +10,15 @@ without any other change; they carry **Questions 1–20 only**.
 The second batch (`image-41.png … image-47.png`) covers Questions 21–28 and is
 filed as `unit-01-exercises-p21.png … p27.png`:
 
-| Scan | Content |
-| ---- | ------- |
-| p21 | Question 21 — translation preserves lengths (printed table) |
-| p22 | Question 22 — stem + items 1–2 |
-| p23 | Question 22 — the two printed proof tables (step 1 and step 2) |
-| p24 | Question 23 — proof-editing flowchart |
-| p25 | Question 24 (parallelogram diagonals) + Question 25 (rectangle diagonals) |
-| p26 | Question 26 (rhombus diagonals) + Question 27 (isosceles triangle) |
-| p27 | Question 28 — alternate interior angles |
+| Scan | Content                                                                   |
+| ---- | ------------------------------------------------------------------------- |
+| p21  | Question 21 — translation preserves lengths (printed table)               |
+| p22  | Question 22 — stem + items 1–2                                            |
+| p23  | Question 22 — the two printed proof tables (step 1 and step 2)            |
+| p24  | Question 23 — proof-editing flowchart                                     |
+| p25  | Question 24 (parallelogram diagonals) + Question 25 (rectangle diagonals) |
+| p26  | Question 26 (rhombus diagonals) + Question 27 (isosceles triangle)        |
+| p27  | Question 28 — alternate interior angles                                   |
 
 The complete set is therefore Questions 1–28 in 27 scans.
 

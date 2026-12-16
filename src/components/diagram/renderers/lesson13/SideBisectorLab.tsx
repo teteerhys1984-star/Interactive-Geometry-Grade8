@@ -72,9 +72,7 @@ export function SideBisectorLab({ spec }: { spec: InteractiveDiagram }) {
 
     return {
       viewBox: { x: -1, y: -1, w: 12, h: 10 },
-      circles: showCircle
-        ? [{ at: scene.O, r: scene.R, tone: 'aux' as const, dashed: true }]
-        : [],
+      circles: showCircle ? [{ at: scene.O, r: scene.R, tone: 'aux' as const, dashed: true }] : [],
       segments,
       points: [
         { at: scene.A, label: 'A', place: 'n' },

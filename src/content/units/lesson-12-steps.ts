@@ -148,7 +148,9 @@ function printedCard(
 ): ContentBlock[] {
   const group: ContentBlock = {
     type: 'questionGroup',
-    items: items.map((item) => (item.label ? { label: item.label, text: item.text } : { text: item.text })),
+    items: items.map((item) =>
+      item.label ? { label: item.label, text: item.text } : { text: item.text },
+    ),
   };
   if (stem) return [{ type: 'paragraph', text: stem }, ...(items.length ? [group] : [])];
   return items.length ? [group] : [];
@@ -201,10 +203,7 @@ const step20: LessonStep = {
   origin: 'source',
   kicker: 'تمارين الوحدة الثانية — السؤال 20',
   title: L12_TITLE_Q20,
-  source: exerciseSource(
-    20,
-    'البنود الفرعية ① و ② و ③ مطبوعة تحت المخطط مباشرة لاستكمال البند 4.',
-  ),
+  source: exerciseSource(20, 'البنود الفرعية ① و ② و ③ مطبوعة تحت المخطط مباشرة لاستكمال البند 4.'),
   blocks: [
     ...printedCard(L12_Q20_STEM, [
       { label: '1.', text: L12_Q20_ITEM_1 },
@@ -235,10 +234,7 @@ const step22: LessonStep = {
   origin: 'source',
   kicker: 'تمارين الوحدة الثانية — السؤال 22',
   title: L12_TITLE_Q22,
-  source: exerciseSource(
-    22,
-    'مطبوع في النص الأصلي «الضلع $AC$» دون قوسين معقوفين.',
-  ),
+  source: exerciseSource(22, 'مطبوع في النص الأصلي «الضلع $AC$» دون قوسين معقوفين.'),
   blocks: [
     ...printedCard(L12_Q22_STEM, []),
     {
@@ -246,12 +242,11 @@ const step22: LessonStep = {
       variant: 'hint',
       title: L12_Q22_ADVICE_HEAD,
       blocks: [
-        { type: 'list', ordered: false, items: [
-          L12_Q22_ADVICE_1,
-          L12_Q22_ADVICE_2,
-          L12_Q22_ADVICE_3,
-          L12_Q22_ADVICE_4,
-        ] },
+        {
+          type: 'list',
+          ordered: false,
+          items: [L12_Q22_ADVICE_1, L12_Q22_ADVICE_2, L12_Q22_ADVICE_3, L12_Q22_ADVICE_4],
+        },
       ],
     },
   ],
@@ -310,10 +305,7 @@ const step26: LessonStep = {
   origin: 'source',
   kicker: 'تمارين الوحدة الثانية — السؤال 26',
   title: L12_TITLE_Q26,
-  source: exerciseSource(
-    26,
-    'الرسم مقياس: الأطوال المطبوعة كلها محقَّقة عليه.',
-  ),
+  source: exerciseSource(26, 'الرسم مقياس: الأطوال المطبوعة كلها محقَّقة عليه.'),
   blocks: [
     ...printedCard(L12_Q26_STEM, [
       { label: '1.', text: L12_Q26_ITEM_1 },
@@ -481,4 +473,3 @@ const BASE_STEPS: LessonStep[] = [
 
 /** الحلقات التعليمية مع بطاقة الحلّ في نهاية كل خطوة. */
 export const lesson12Steps: LessonStep[] = lesson12StepsWithCards(BASE_STEPS);
-

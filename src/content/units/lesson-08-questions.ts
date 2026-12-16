@@ -119,7 +119,7 @@ export const L8_PRACTICE_ONE: PrintedQuestion = {
 
 export const L8_PRACTICE_TWO: PrintedQuestion = {
   label: '②',
-  text: 'النقطة $B\'$ نظيرة $A$ بالنسبة إلى $B$، والنقطة $C\'$ نظيرة $A$ بالنسبة إلى $C$. أثبت أنَّ $(CB) \\parallel (C\'B\')$.',
+  text: "النقطة $B'$ نظيرة $A$ بالنسبة إلى $B$، والنقطة $C'$ نظيرة $A$ بالنسبة إلى $C$. أثبت أنَّ $(CB) \\parallel (C'B')$.",
 };
 
 export const L8_PRACTICE_THREE: PrintedQuestion = {

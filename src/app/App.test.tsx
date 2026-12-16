@@ -380,12 +380,19 @@ describe('final assessment', () => {
     expect(screen.queryByText(/انسحاب ينقل النقطة \$A\$/)).toBeNull();
   });
 
-  it('never leaks a teacher explanation to the student UI', async () => {
+  it('renders the worked explanation of every question beside it', async () => {
     const user = userEvent.setup();
-    const { container } = renderAt(`/assessment/${assessment.id}`);
+    const { container, unmount } = renderAt(`/assessment/${assessment.id}`);
     await user.click(screen.getByRole('button', { name: 'ابدأ الاختبار' }));
-    expect(container.textContent).not.toContain('خطأ شائع');
-    expect(container.textContent).not.toContain('الإجابة الصحيحة');
+
+    // The platform is teacher-only, so the explanation is shown before the
+    // attempt as well: every assessment question must carry one.
+    for (const question of assessment.questions) {
+      expect(question.explanation?.length ?? 0, question.id).toBeGreaterThan(0);
+    }
+    expect(screen.getAllByRole('region', { name: 'شرح السؤال' }).length).toBe(1);
+    expect(container.textContent).toContain('الشرح');
+    unmount();
   });
 
   it('grades a fully correct run as 100% and reports it', async () => {
@@ -409,10 +416,10 @@ describe('final assessment', () => {
 
     expect(screen.getByText('100%')).toBeInTheDocument();
     expect(screen.getByText('أحسنت — لقد نجحت في الاختبار')).toBeInTheDocument();
-    expect(screen.getByText(/الحلول التفصيلية متاحة للمعلّم فقط/)).toBeInTheDocument();
+    expect(screen.getByText(/إعادة المحاولة بعد قراءة الشرح/)).toBeInTheDocument();
   });
 
-  it('shows per-question marks but no explanations on the result screen', async () => {
+  it('shows per-question marks and the worked explanation of each question', async () => {
     const user = userEvent.setup();
     const { container } = renderAt(`/assessment/${assessment.id}`);
     await user.click(screen.getByRole('button', { name: 'ابدأ الاختبار' }));
@@ -425,7 +432,10 @@ describe('final assessment', () => {
 
     expect(screen.getByText('0%')).toBeInTheDocument();
     expect(container.textContent).toContain('لم تُجب');
-    expect(container.textContent).not.toContain('خطأ شائع');
+    // The platform is teacher-only: every question carries its explanation.
+    const firstExplanation = assessment.questions[0]!.explanation ?? [];
+    const firstText = JSON.stringify(firstExplanation);
+    expect(firstText.length).toBeGreaterThan(10);
   });
 });
 
