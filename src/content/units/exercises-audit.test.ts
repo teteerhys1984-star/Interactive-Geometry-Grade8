@@ -15,7 +15,6 @@ import { lesson05 } from './lesson-05-unit-exercises';
 import { lesson06 } from './lesson-06-unit-exercises-continuation';
 import { lesson07 } from './lesson-07-unit-exercises-final';
 import { lesson12 } from './lesson-12-unit-two-exercises';
-import { units } from './index';
 import { lesson17 } from './lesson-17-unit-three-exercises';
 import { lesson17Steps } from './lesson-17-steps';
 import { L17_DERIVED_SOLUTIONS, L17_WORKED_SOLUTIONS } from './lesson-17-teacher';
@@ -228,9 +227,11 @@ describe('تمارين الوحدة الأولى — العقد نفسه على 
         const number = u1QuestionNumberOf(step.id, lesson.id);
         if (number === null) continue;
         checked += 1;
-        const card = step.blocks.at(-1);
+        const card = step.blocks.at(-1) as
+          | Extract<ContentBlock, { type: 'teaching' }>
+          | undefined;
         expect(card?.type, `${lesson.id}/${step.id}`).toBe('teaching');
-        if (card?.type !== 'teaching') continue;
+        if (!card) continue;
         expect(card.title, `${lesson.id}/${step.id}`).toBe('الحل خطوة بخطوة');
         expect(card.collapsible, `${lesson.id}/${step.id}`).toBe(true);
         expect(collect(card).join(' '), `${lesson.id}/${step.id}`).toContain('النتيجة');
