@@ -1,5 +1,7 @@
 import type { ContentBlock, LessonInput, LessonStepInput } from '../schema';
 import { buildLesson05TeacherResources } from './lesson-05-teacher';
+import { studentSolutionCard } from './branch-solutions';
+import type { BranchSolution, WorkedSolution } from './branch-solutions';
 
 /**
  * تمرينات الوحدة الأولى — الدفعة الأولى فقط.
@@ -478,6 +480,55 @@ export const lesson05ExerciseTwo: Exercise[] = [
   },
 ];
 
+/**
+ * الحلّ المشروح للسؤال الرئيس كاملاً، بنموذج الوحدة الأولى الموحّد:
+ * سجلّ واحد لكل سؤال يبني بطاقة التلميذ ودفتر المعلّم معاً.
+ *
+ * الفرق بين هذه البطاقة والتحليل المطبوع لكل فقرة: التحليل يشرح «كيف نقرأ
+ * الفقرة»، والبطاقة تجمع الفقرات العشر في حلٍّ واحد قابل للكشف بعد المحاولة،
+ * كما في السؤال 3 وما بعده من تمارين الوحدة.
+ */
+const branchOf = (ex: Exercise, label: string): BranchSolution => ({
+  label,
+  aim: ex.required,
+  rule: ex.rule,
+  why: ex.why,
+  steps: ex.steps,
+  result: ex.result,
+  ...(ex.verify ? { verify: ex.verify } : {}),
+  ...(ex.warning ? { warning: ex.warning } : {}),
+});
+
+/** الحلّ المشروح للسؤال 1: عشر فقرات اختيار من متعدد. */
+export const unit01QuestionOneWorked: WorkedSolution = {
+  rule:
+    'الانسحاب تحويل يحافظ على الأطوال والزوايا والمساحات والتوازي والاتجاه، ولا يغيّر الشكل؛ أما التناظر المركزي والتناظر المحوري فقد يقلبان الاتجاه، وتحويلات أخرى تغيّر القياس.',
+  why:
+    'فقرات السؤال العشر كلها أحكام على صورة شكل أو نقطة أو قطعة؛ والمطلوب في كل فقرة تمييز ما يحفظه التحويل وما لا يحفظه، أو استنتاج صورة نقطة من معطى التنصيف والاستقامة.',
+  branches: lesson05ExerciseOne.map((exercise, index) => branchOf(exercise, PRINTED_LABELS[index] ?? exercise.number)),
+  result:
+    'اختيار واحد صحيح في كل فقرة من الفقرات العشر، وكل اختيار يعود إلى خاصية محفوظة بالتحويل (أو غير محفوظة فيه)، لا إلى شكل الرسم.',
+  verify:
+    'يمكن التحقق من كل اختيار بإعادة قراءة المعطى: صورة شكل بانسحاب يجب أن تطابقه في القياس والاتجاه معاً، وصورة قطعة بانسحاب يجب أن تكون موازية لها ومتقايسة معها.',
+  warning:
+    'أكثر خطأ في هذه الفقرات هو الحكم بالعين: شكل يبدو «مثل» الشكل الأول مع أنه مقلوب أو مصغّر، أو الحكم بأن مساحة الصورة تتغيّر مع أن الانسحاب يحفظها.',
+};
+
+/** الحلّ المشروح للسؤال 2: تسع عبارات تُقبل أو تُرفض مع الشرح. */
+export const unit01QuestionTwoWorked: WorkedSolution = {
+  rule:
+    'الانسحاب يحفظ الأطوال والزوايا والمساحات والتوازي: فصورة قطعة تقايسها وتوازيها، وصورة مستقيم توازيه، وصورة دائرة دائرةٌ نصف قطرها نفسه. والتناظر المركزي يجعل مركزه منتصف القطعة الواصلة بين النقطة وصورتها.',
+  why:
+    'كل عبارة تحوّل خاصية محفوظة إلى حكم عام، أو تضيف شرطاً زائداً (مثل «انسحاب واحد فقط»)؛ فالفحص يقوم على الخاصية نفسها لا على الرسم.',
+  branches: lesson05ExerciseTwo.map((exercise, index) => branchOf(exercise, PRINTED_LABELS[index] ?? exercise.number)),
+  result:
+    'الحكم في كل عبارة مبني على خاصية الانسحاب أو التناظر المركزي، مع رفض الشروط الزائدة التي لا يفرضها التعريف.',
+  verify:
+    'العبارة الصحيحة تبقى صحيحة في كل الأشكال المطابقة للمعطى، والعبارة الخاطئة يكفي شكل واحد لنقضها.',
+  warning:
+    'الخلط بين «يوجد انسحاب ينقل» و«يوجد انسحاب واحد فقط ينقل»؛ فالتوازي لا يحدّد الانسحاب وحده، بل يحدّده اتجاهه وطوله معاً.',
+};
+
 function teachingBlocks(ex: Exercise, label: string): ContentBlock[] {
   return [
     {
@@ -574,6 +625,8 @@ function mainQuestionStep(options: {
         const label = PRINTED_LABELS[index] ?? ex.number;
         return [...(ex.figure ? [figureBlock(ex, label)] : []), ...teachingBlocks(ex, label)];
       }),
+      // بطاقة السؤال كاملاً، آخر الخطوة، كما في تمارين الأسئلة 3–28.
+      studentSolutionCard(main === 1 ? unit01QuestionOneWorked : unit01QuestionTwoWorked),
     ],
   };
 }

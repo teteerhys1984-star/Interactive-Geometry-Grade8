@@ -10,8 +10,11 @@ import {
   l12StudentSolution,
   lesson12WorkedSolutions,
 } from './lesson-12-worked';
+import { U1_WORKED, u1StudentSolution } from './lesson-01-worked';
+import { lesson05 } from './lesson-05-unit-exercises';
+import { lesson06 } from './lesson-06-unit-exercises-continuation';
+import { lesson07 } from './lesson-07-unit-exercises-final';
 import { lesson12 } from './lesson-12-unit-two-exercises';
-import { units } from './index';
 import { lesson17 } from './lesson-17-unit-three-exercises';
 import { lesson17Steps } from './lesson-17-steps';
 import { L17_DERIVED_SOLUTIONS, L17_WORKED_SOLUTIONS } from './lesson-17-teacher';
@@ -44,7 +47,9 @@ const collect = (value: unknown): string[] => {
 const cardText = (card: ContentBlock | null): string => (card ? collect(card).join(' ') : '');
 
 /** أدوات ليست في منهاج الصف الثامن، وردت فعلاً في المسودّات القديمة. */
-const OUT_OF_CURRICULUM = ['مينلاوس', 'التحاكي', 'جداء سلّمي', 'جداء سلمي', 'متجهة', 'المتجهات'];
+// «المتجهة» ليست محظورة: الكتاب نفسه يعرّف الانسحاب بها في هذه الوحدة،
+// والمحظور هو ما يخرج عن منهاج الصف الثامن: مبرهنة مينلاوس، التحاكي، والجداء السلّمي.
+const OUT_OF_CURRICULUM = ['مينلاوس', 'التحاكي', 'جداء سلّمي', 'جداء سلمي'];
 
 const unit3Numbers = [...L17_WORKED_SOLUTIONS.keys()].sort((a, b) => a - b);
 const unit2Numbers = Object.keys(L12_WORKED).map(Number).sort((a, b) => a - b);
@@ -187,30 +192,74 @@ function l17CardFor(number: number): ContentBlock | null {
   return step?.blocks.at(-1) ?? null;
 }
 
-describe('سجلّ الدين المعلوم في تمارين الوحدة الأولى', () => {
-  /**
-   * الوحدة الأولى خارج نطاق هذه المرحلة بقرار صريح. هذا الاختبار لا يطالب
-   * بإصلاحها؛ بل يثبّت أرقامها كي لا تضيع الفجوة بين الأعداد: عدد الحلول لا
-   * يساوي عدد الخطوات التي يراها التلميذ. عند تنفيذ النموذج نفسه هناك، حدّث
-   * الأرقام في هذا الاختبار بعد أن تصبح الخطوات كلّها حاملة لبطاقاتها.
-   */
-  it('records how far the Unit 1 exercise lessons still are from the shared model', () => {
-    const byId = new Map(
-      (units as { lessons?: { id: string }[] }[])
-        .flatMap((unit) => unit.lessons ?? [])
-        .map((lesson) => [lesson.id, lesson]),
-    );
-    const snapshot = (id: string) => {
-      const lesson = byId.get(id) as
-        | { steps?: LessonStep[]; teacherResources?: { textbookSolutions?: unknown[] } }
-        | undefined;
-      expect(lesson, id).toBeDefined();
-      const steps = lesson?.steps ?? [];
-      const cards = steps.filter((step) => step.blocks.at(-1)?.type === 'teaching').length;
-      return { steps: steps.length, cards, solutions: lesson?.teacherResources?.textbookSolutions?.length ?? 0 };
-    };
-    expect(snapshot('lesson-05-unit-one-exercises')).toEqual({ steps: 5, cards: 3, solutions: 19 });
-    expect(snapshot('lesson-06-unit-one-exercises-continuation')).toEqual({ steps: 13, cards: 13, solutions: 13 });
-    expect(snapshot('lesson-07-unit-one-exercises-final')).toEqual({ steps: 15, cards: 14, solutions: 13 });
+describe('تمارين الوحدة الأولى — العقد نفسه على الأسئلة الثمانية والعشرين', () => {
+  const unit1Numbers = Object.keys(U1_WORKED).map(Number).sort((a, b) => a - b);
+
+  it('covers Questions 1–28 with one worked record per printed question', () => {
+    expect(unit1Numbers).toEqual(Array.from({ length: 28 }, (_, index) => index + 1));
+    for (const number of unit1Numbers) {
+      expect(u1StudentSolution(number), `Q${number}`).not.toBeNull();
+    }
+  });
+
+  it(['«كل فرع ينتهي بنتيجة» in Unit 1'].join(''), () => {
+    for (const number of unit1Numbers) {
+      const worked = U1_WORKED[number];
+      expect(worked, `Q${number}`).toBeDefined();
+      if (!worked) continue;
+      expect(worked.branches.length, `Q${number}`).toBeGreaterThan(0);
+      expect(worked.result.trim().length, `Q${number}: no final result`).toBeGreaterThan(5);
+      for (const branch of worked.branches) {
+        expect(branch.steps.length, `Q${number} ${branch.label}`).toBeGreaterThan(0);
+        expect(branch.result.trim().length, `Q${number} ${branch.label}: no result`).toBeGreaterThan(3);
+      }
+    }
+  });
+
+  it('ends every Unit 1 question step with the solution card of its question', () => {
+    const lessons = [lesson05, lesson06, lesson07];
+    let checked = 0;
+    for (const lesson of lessons) {
+      for (const step of lesson.steps) {
+        // الخطوات المؤلَّفة (مختبرات، مقدمة، خلاصة) لا تحمل معرّف سؤال مطبوع.
+        const match = /^exercise-q(\d+)$/.exec(step.id);
+        if (!match) continue;
+        const number = u1QuestionNumberOf(step.id, lesson.id);
+        if (number === null) continue;
+        checked += 1;
+        const card = step.blocks.at(-1) as
+          | Extract<ContentBlock, { type: 'teaching' }>
+          | undefined;
+        expect(card?.type, `${lesson.id}/${step.id}`).toBe('teaching');
+        if (!card) continue;
+        expect(card.title, `${lesson.id}/${step.id}`).toBe('الحل خطوة بخطوة');
+        expect(card.collapsible, `${lesson.id}/${step.id}`).toBe(true);
+        expect(collect(card).join(' '), `${lesson.id}/${step.id}`).toContain('النتيجة');
+      }
+    }
+    // 2 خطوات للسؤالين 1 و2 + 13 خطوة للأسئلة 3–15 + 13 خطوة للأسئلة 16–28.
+    expect(checked).toBe(28);
+  });
+
+  it('keeps the surfaced Unit 1 content inside the curriculum', () => {
+    const surfaced = [
+      ...unit1Numbers.flatMap((number) => collect(U1_WORKED[number])),
+      ...[lesson05, lesson06, lesson07].flatMap((lesson) =>
+        lesson.steps.flatMap((step) => collect(step.blocks)),
+      ),
+    ].join(' ');
+    for (const tool of OUT_OF_CURRICULUM) {
+      expect(surfaced, tool).not.toContain(tool);
+    }
   });
 });
+
+/** رقم السؤال المطبوع لخطوة في الوحدة الأولى، أو `null` للخطوات غير المرتبطة بسؤال. */
+function u1QuestionNumberOf(stepId: string, lessonId: string): number | null {
+  const match = /q(\d+)/.exec(stepId);
+  if (!match) return null;
+  const number = Number(match[1]);
+  // `l05` يسمّي خطواته `exercise-q1`، والسؤال 1 و2 فقط.
+  if (lessonId.startsWith('lesson-05')) return number <= 2 ? number : null;
+  return U1_WORKED[number] ? number : null;
+}
