@@ -95,15 +95,38 @@ to the Teacher Area.
   B = 38° and ∠ABI = 18° — not from any inconsistency.
 - Q17 prints «$NI = 2.4$ cm» while the centroid data only give $MG$ and $PG$
   directly. The printed $NI$ fixes $NP = 4.8$; $NG$ then needs $NJ$, which the
-  text does not state. The Teacher Area computes $MG$, $GI$ and $PG$ from the
-  printed data, records that $NG$ is not determined by the grade-8 tools, and
-  gives the value obtained by constructing the triangle
-  ($NG \approx 1.75$ cm, via the median–sides relation, outside this unit).
+  text does not state. The worked solution computes $MG$, $GI$ and $PG$ from the
+  printed data and gives $NG$ as a **measurement on the printed figure**
+  ($NG \approx 1.75$ cm in this reconstruction), saying in one line why it is a
+  measurement: the length of the median from $N$ is not printed, and the
+  median–sides relation is outside this grade. The same sentence is shown to the
+  student and to the teacher, so no part of the question is left unanswered.
 - Q19 prints its own student solution and two red corrector notes; both are
   source text and are shown to the student, because the task is to correct
-  them. The platform's corrected proof lives only in the Teacher Area.
+  them. The platform's corrected proof is shown to the student inside the
+  collapsible «الحل خطوة بخطوة» card — after the attempt, not instead of it —
+  and the Teacher Area carries the very same branches.
 - Q20 prints its argument as a flow chart of boxes; it is reproduced as a
   table because the content architecture has no flow-chart block.
 - Q16/Q15 print «الزاوية $\widehat{BAC}$» style hats; they are kept with
   `\widehat`, never `∠`.
 - Q13 prints four bullet instructions without numbers; they stay bullets.
+
+## 9. الحلول — نموذج الوحدة الأولى (تحديث)
+
+كانت الحلول في هذه المجموعة محصورة في مساحة المعلّم، فلا يرى التلميذ منها
+شيئاً. أُعيد بناء طبقة الحلول على نموذج الوحدة الأولى (الدروس 5–7):
+
+| الطبقة | الملف | ما تحتويه |
+| --- | --- | --- |
+| المصدر الواحد | `lesson-17-teacher.ts` · `WORKBOOK` | لكل سؤال: القاعدة، لماذا، فروع مطابقة للفقرات المطبوعة، النتيجة، التحقق، الخطأ الشائع |
+| بطاقة التلميذ | `studentSolutionCard()` في `branch-solutions.ts` | نفس المحتوى داخل `teaching` مطويّة في نهاية الخطوة، مع الأشكال |
+| سجلّ المعلّم | `L17_DERIVED_SOLUTIONS` | الفروع نفسها + وسوم الحدود (`limitation`) |
+
+البنية الثابتة لكل فرع: `المطلوب → القاعدة → لماذا تنطبق → خطوات مبرَّرة →
+النتيجة → التحقق → خطأ شائع`، وهي بنية `BranchSolution` المشتركة بين الوحدات
+الثلاث. وبذلك يستحيل أن تختلف صياغة التلميذ عن صياغة المعلّم.
+
+تصحيحات هذه المراجعة: Q1 ⑤ (الجواب والتعليل)، Q1 ⑦ (التعليل)، Q15 ② (تمديد
+الضلع) مع إضافة الشكل المفقود، Q23 (خطوة متناقضة)، Q17 (NG قياساً معلناً)،
+وضبط ترقيم الفروع في Q16 وQ18 وQ26 وQ27 على ما في المصدر.
