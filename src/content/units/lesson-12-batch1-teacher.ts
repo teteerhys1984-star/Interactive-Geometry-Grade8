@@ -10,9 +10,13 @@ import type { ContentBlock } from '../schema';
  *  and how each item was preserved. These blocks live behind the Teacher Area
  *  gate and are never rendered to a student.
  *
- *  THERE ARE NO SOLUTIONS HERE: no answer key, no worked proof, no
- *  answer-revealing hint. The four blue lines of Question 2 are printed lines
- *  of the textbook itself, reproduced verbatim for students.
+ *  THIS FILE CARRIES NO SOLUTIONS: it is the editorial ledger only. The
+ *  worked solutions are built in `lesson-12-worked.ts` from one record per
+ *  printed question, and that single record feeds both the pupil card and the
+ *  teacher ledger, so a remark written here can never be mistaken for a
+ *  solution, and a solution can never be mistaken for an editorial remark.
+ *  The four blue lines of Question 2 are printed lines of the textbook itself,
+ *  reproduced verbatim for students.
  * ============================================================================
  */
 
