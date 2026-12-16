@@ -52,7 +52,9 @@ const cardText = (card: ContentBlock | null): string => (card ? collect(card).jo
 const OUT_OF_CURRICULUM = ['مينلاوس', 'التحاكي', 'جداء سلّمي', 'جداء سلمي'];
 
 const unit3Numbers = [...L17_WORKED_SOLUTIONS.keys()].sort((a, b) => a - b);
-const unit2Numbers = Object.keys(L12_WORKED).map(Number).sort((a, b) => a - b);
+const unit2Numbers = Object.keys(L12_WORKED)
+  .map(Number)
+  .sort((a, b) => a - b);
 
 describe('كل سؤال مطبوع له حلّ مشروح، وكل حلّ له سؤال', () => {
   it('covers the 34 printed questions of Unit 2 with one record each', () => {
@@ -77,7 +79,9 @@ describe('كل سؤال مطبوع له حلّ مشروح، وكل حلّ له �
     for (const solution of L17_DERIVED_SOLUTIONS) {
       expect(solution.blocks.length, solution.id).toBeGreaterThan(0);
     }
-    expect(lesson12.teacherResources?.textbookSolutions).toHaveLength(lesson12WorkedSolutions.length);
+    expect(lesson12.teacherResources?.textbookSolutions).toHaveLength(
+      lesson12WorkedSolutions.length,
+    );
     expect(lesson17.teacherResources?.textbookSolutions).toHaveLength(L17_DERIVED_SOLUTIONS.length);
   });
 });
@@ -87,13 +91,24 @@ describe('كل فرع ينتهي بنتيجة، لا بخطوات معلّقة',
     expect(worked.rule.trim().length, `${unit} Q${number}: no rule`).toBeGreaterThan(10);
     expect(worked.result.trim().length, `${unit} Q${number}: no final result`).toBeGreaterThan(5);
     for (const branch of worked.branches) {
-      expect(branch.steps.length, `${unit} Q${number} ${branch.label}: no steps`).toBeGreaterThan(0);
-      expect(branch.result.trim().length, `${unit} Q${number} ${branch.label}: no result`).toBeGreaterThan(3);
-      expect(branch.aim.trim().length, `${unit} Q${number} ${branch.label}: no aim`).toBeGreaterThan(5);
+      expect(branch.steps.length, `${unit} Q${number} ${branch.label}: no steps`).toBeGreaterThan(
+        0,
+      );
+      expect(
+        branch.result.trim().length,
+        `${unit} Q${number} ${branch.label}: no result`,
+      ).toBeGreaterThan(3);
+      expect(
+        branch.aim.trim().length,
+        `${unit} Q${number} ${branch.label}: no aim`,
+      ).toBeGreaterThan(5);
       // `rule` and `why` are optional on a branch: a case may reuse the rule of
       // the question, but when it is given it must say something.
       if (branch.rule !== undefined) {
-        expect(branch.rule.trim().length, `${unit} Q${number} ${branch.label}: hollow rule`).toBeGreaterThan(5);
+        expect(
+          branch.rule.trim().length,
+          `${unit} Q${number} ${branch.label}: hollow rule`,
+        ).toBeGreaterThan(5);
       }
     }
   };
@@ -162,7 +177,9 @@ describe('لا أداة خارج منهاج الصف الثامن في أي سط
   it('never lets the superseded Unit 2 drafts reach a surface', () => {
     // The old draft files are kept for the verbatim printed prompts only; their
     // blocks still mention Menelaus and homothety, and must never be rendered.
-    const surfaced = lesson12WorkedSolutions.flatMap((solution) => collect(solution.blocks)).join(' ');
+    const surfaced = lesson12WorkedSolutions
+      .flatMap((solution) => collect(solution.blocks))
+      .join(' ');
     expect(surfaced).not.toContain('مينلاوس');
     expect(surfaced).not.toContain('التحاكي مركزه');
     expect(cardText(l12StudentSolution(7))).toContain('النسب الثلاثة');
@@ -193,7 +210,9 @@ function l17CardFor(number: number): ContentBlock | null {
 }
 
 describe('تمارين الوحدة الأولى — العقد نفسه على الأسئلة الثمانية والعشرين', () => {
-  const unit1Numbers = Object.keys(U1_WORKED).map(Number).sort((a, b) => a - b);
+  const unit1Numbers = Object.keys(U1_WORKED)
+    .map(Number)
+    .sort((a, b) => a - b);
 
   it('covers Questions 1–28 with one worked record per printed question', () => {
     expect(unit1Numbers).toEqual(Array.from({ length: 28 }, (_, index) => index + 1));
@@ -211,7 +230,10 @@ describe('تمارين الوحدة الأولى — العقد نفسه على 
       expect(worked.result.trim().length, `Q${number}: no final result`).toBeGreaterThan(5);
       for (const branch of worked.branches) {
         expect(branch.steps.length, `Q${number} ${branch.label}`).toBeGreaterThan(0);
-        expect(branch.result.trim().length, `Q${number} ${branch.label}: no result`).toBeGreaterThan(3);
+        expect(
+          branch.result.trim().length,
+          `Q${number} ${branch.label}: no result`,
+        ).toBeGreaterThan(3);
       }
     }
   });
@@ -227,9 +249,7 @@ describe('تمارين الوحدة الأولى — العقد نفسه على 
         const number = u1QuestionNumberOf(step.id, lesson.id);
         if (number === null) continue;
         checked += 1;
-        const card = step.blocks.at(-1) as
-          | Extract<ContentBlock, { type: 'teaching' }>
-          | undefined;
+        const card = step.blocks.at(-1) as Extract<ContentBlock, { type: 'teaching' }> | undefined;
         expect(card?.type, `${lesson.id}/${step.id}`).toBe('teaching');
         if (!card) continue;
         expect(card.title, `${lesson.id}/${step.id}`).toBe('الحل خطوة بخطوة');

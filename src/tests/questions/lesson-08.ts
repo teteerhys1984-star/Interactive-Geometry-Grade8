@@ -226,9 +226,7 @@ export const questions: TestQuestionInput[] = [
     lessonId: LESSON_ID,
     concept: 'applications-figures',
     difficulty: 'medium',
-    prompt: [
-      'في مثلث $ABC$، $M$ منتصف $[AB]$ و$N$ منتصف $[AC]$. اختر كل العبارات الصحيحة.',
-    ],
+    prompt: ['في مثلث $ABC$، $M$ منتصف $[AB]$ و$N$ منتصف $[AC]$. اختر كل العبارات الصحيحة.'],
     choices: [
       { id: 'opt-a', text: '$(MN) \\parallel (BC)$' },
       { id: 'opt-b', text: '$MN = \\frac{1}{2}\\,BC$' },
@@ -272,9 +270,7 @@ export const questions: TestQuestionInput[] = [
     lessonId: LESSON_ID,
     concept: 'proof-and-construction',
     difficulty: 'medium',
-    prompt: [
-      'في برهان مبرهنة منتصفَي ضلعين، لماذا يكون الرباعي $AMCK$ متوازي أضلاع؟',
-    ],
+    prompt: ['في برهان مبرهنة منتصفَي ضلعين، لماذا يكون الرباعي $AMCK$ متوازي أضلاع؟'],
     choices: [
       { id: 'opt-a', text: 'لأنَّ قطرَيه $[AC]$ و$[MK]$ متناصفان عند $N$.' },
       { id: 'opt-b', text: 'لأنَّ أضلاعه الأربعة متساوية.' },
@@ -393,10 +389,7 @@ export const questions: TestQuestionInput[] = [
               { id: 'M', x: 5.5, y: 4.5, labelSide: 'ne' },
               { id: 'N', x: 6.5, y: 1.5, labelSide: 's' },
             ],
-            polygons: [
-              { points: ['A', 'B', 'C'] },
-              { points: ['A', 'C', 'D'] },
-            ],
+            polygons: [{ points: ['A', 'B', 'C'] }, { points: ['A', 'C', 'D'] }],
             questionLabels: ['A', 'B', 'C', 'D', 'J', 'K', 'L', 'M', 'N'],
           },
         }),
@@ -448,9 +441,7 @@ export const questions: TestQuestionInput[] = [
     lessonId: LESSON_ID,
     concept: 'proof-and-construction',
     difficulty: 'thinking',
-    prompt: [
-      'كتب تلميذ البرهان الآتي. حدّد الخطوة التي تحتوي الخطأ، ثم اختر التصحيح والتعليل.',
-    ],
+    prompt: ['كتب تلميذ البرهان الآتي. حدّد الخطوة التي تحتوي الخطأ، ثم اختر التصحيح والتعليل.'],
     steps: [
       { id: 'step-1', text: 'المعطى: $M$ منتصف $[AB]$ و$N$ منتصف $[AC]$.' },
       { id: 'step-2', text: 'إذن $(MN) \\parallel (BC)$.' },

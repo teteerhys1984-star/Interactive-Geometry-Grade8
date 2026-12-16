@@ -79,8 +79,7 @@ export const L12B_Q1_ITEM_5_OPTION_3 = '$AB = 5.2$';
 /*  Question 2 (images 4–5)                                                     */
 /* -------------------------------------------------------------------------- */
 
-export const L12B_Q2_STEM =
-  'تمعَّنْ العبارات الآتية. أيها صحيحة وأيها خطأ ؟ علِّلْ إجابتك.';
+export const L12B_Q2_STEM = 'تمعَّنْ العبارات الآتية. أيها صحيحة وأيها خطأ ؟ علِّلْ إجابتك.';
 
 export const L12B_Q2_ITEM_1 =
   "$\\mathcal{C}$ و $\\mathcal{C}'$ دائرتان مركزاهما على التوالي $O$ و $O'$. $A$ هي إحدى نقطتي تقاطعهما. $(AO)$ يقطع $\\mathcal{C}$ في $B$ و $(AO')$ يقطع $\\mathcal{C}'$ في $B'$.";
@@ -94,10 +93,8 @@ export const L12B_Q2_ITEM_4 =
 /** The four lines the page prints in BLUE — printed lines of the book. */
 export const L12B_Q2_ANSWER_1 = "فالمستقيمان $(OO')$ و $(BB')$ متقاطعان.";
 export const L12B_Q2_ANSWER_2 = 'إذن $JK = 4\\ cm$';
-export const L12B_Q2_ANSWER_3 =
-  'محيط المثلث $AEF$ يساوي ثلاثة أمثال محيط المثلث $AIJ$.';
-export const L12B_Q2_ANSWER_4 =
-  'يمكن حساب $x = 3.2$ ولا يمكن حساب قيمة $y$.';
+export const L12B_Q2_ANSWER_3 = 'محيط المثلث $AEF$ يساوي ثلاثة أمثال محيط المثلث $AIJ$.';
+export const L12B_Q2_ANSWER_4 = 'يمكن حساب $x = 3.2$ ولا يمكن حساب قيمة $y$.';
 
 export const L12B_BLUE_ANSWER_LINES: readonly string[] = [
   L12B_Q2_ANSWER_1,
@@ -133,8 +130,7 @@ export const L12B_Q5_STEM =
 /** The page prints «في في» — the duplicated word is kept, not repaired. */
 export const L12B_Q5_ITEM_1 = 'حدد معللاً كل مستقيمين متوازيين في في الشكل.';
 export const L12B_Q5_ITEM_2 = 'ما عدد متوازيات الأضلاع في الشكل؟';
-export const L12B_Q5_ITEM_3 =
-  'احسب محيط المثلث $IJK$، ووازنه بمحيط المثلث $ABC$.';
+export const L12B_Q5_ITEM_3 = 'احسب محيط المثلث $IJK$، ووازنه بمحيط المثلث $ABC$.';
 
 /* -------------------------------------------------------------------------- */
 /*  Question 6 (image 9)                                                        */
@@ -177,8 +173,7 @@ export const L12B_Q9_STEM =
 /** The «تذكَّر:» box the page prints under Question 9, with its light bulb. */
 export const L12B_Q9_REMEMBER_TITLE = 'تذكَّر:';
 export const L12B_Q9_REMEMBER_1 = 'المستقيمان الموازيان لثالث متوازيان.';
-export const L12B_Q9_REMEMBER_2 =
-  'المستقيمان المتوازيان ينطبقان إذا اشتركا بنقطة.';
+export const L12B_Q9_REMEMBER_2 = 'المستقيمان المتوازيان ينطبقان إذا اشتركا بنقطة.';
 
 /* -------------------------------------------------------------------------- */
 /*  Question 10 (image 13)                                                      */

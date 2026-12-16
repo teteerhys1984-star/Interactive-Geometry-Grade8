@@ -87,10 +87,18 @@ describe('Question 1 — the quadrilateral, the three candidates, and the Thales
   });
 
   it('puts I at the midpoint of [BC] and J on [AC] in all three candidate figures of item ③', () => {
-    expect(distance(Q1_CASE_THREE_POINTS.I, midpoint(Q1_CASE_THREE_POINTS.B, Q1_CASE_THREE_POINTS.C))).toBeLessThan(0.01);
-    expect(distance(Q1_CASE_TWO_POINTS.I, midpoint(Q1_CASE_TWO_POINTS.B, Q1_CASE_TWO_POINTS.C))).toBeLessThan(0.01);
-    expect(distance(Q1_CASE_ONE_POINTS.I, midpoint(Q1_CASE_ONE_POINTS.B, Q1_CASE_ONE_POINTS.C))).toBeLessThan(0.01);
-    expect(liesOn(Q1_CASE_THREE_POINTS.J, Q1_CASE_THREE_POINTS.A, Q1_CASE_THREE_POINTS.C)).toBe(true);
+    expect(
+      distance(Q1_CASE_THREE_POINTS.I, midpoint(Q1_CASE_THREE_POINTS.B, Q1_CASE_THREE_POINTS.C)),
+    ).toBeLessThan(0.01);
+    expect(
+      distance(Q1_CASE_TWO_POINTS.I, midpoint(Q1_CASE_TWO_POINTS.B, Q1_CASE_TWO_POINTS.C)),
+    ).toBeLessThan(0.01);
+    expect(
+      distance(Q1_CASE_ONE_POINTS.I, midpoint(Q1_CASE_ONE_POINTS.B, Q1_CASE_ONE_POINTS.C)),
+    ).toBeLessThan(0.01);
+    expect(liesOn(Q1_CASE_THREE_POINTS.J, Q1_CASE_THREE_POINTS.A, Q1_CASE_THREE_POINTS.C)).toBe(
+      true,
+    );
     expect(liesOn(Q1_CASE_TWO_POINTS.J, Q1_CASE_TWO_POINTS.A, Q1_CASE_TWO_POINTS.C)).toBe(true);
     expect(liesOn(Q1_CASE_ONE_POINTS.J, Q1_CASE_ONE_POINTS.A, Q1_CASE_ONE_POINTS.C)).toBe(true);
   });

@@ -58,7 +58,10 @@ export const lesson12: LessonInput = {
   steps: lesson12AllSteps,
   teacherResources: {
     ...lesson12TeacherResources,
-    textbookSolutions: [...(lesson12TeacherResources.textbookSolutions ?? []), ...lesson12WorkedSolutions],
+    textbookSolutions: [
+      ...(lesson12TeacherResources.textbookSolutions ?? []),
+      ...lesson12WorkedSolutions,
+    ],
     notes: [...lesson12Batch1TeacherNotes, ...(lesson12TeacherResources.notes ?? [])],
   },
   estimatedMinutes: 120,

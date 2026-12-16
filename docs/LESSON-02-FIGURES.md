@@ -7,7 +7,7 @@ Lesson 2 draws a distinction the earlier lessons did not need:
   point read from the scan, then verified arithmetically, and the diagram
   carries `origin: 'textbook'` with a `source` page.
 - A figure that **teaches** the same configuration on the platform's own
-  distances is allowed, provided it keeps every printed *relation* (incidence,
+  distances is allowed, provided it keeps every printed _relation_ (incidence,
   order, equalities, which intersection is retained) and is badged
   «رسم تعليمي من إعداد المنصّة». These carry `origin: 'authored'` and never
   claim to be the printed drawing.
@@ -70,7 +70,7 @@ Sheet = 8 columns × 6 rows; `M` is the **top-right corner node**.
 
 This reading supersedes an earlier one that placed `M` at (7, 6) and every
 other point one column to the left. The correction came from anchoring on the
-labels rather than on the dot centres: `M` sits *on* the corner node, and with
+labels rather than on the dot centres: `M` sits _on_ the corner node, and with
 `v = B − A = (−2, −3)` the corrected reading is the only one under which every
 requested image lands on a lattice node **and** `N''` returns exactly to `N`.
 
@@ -105,21 +105,21 @@ All coordinates below are the platform's, chosen so that every printed relation
 holds exactly. They are computed from the same primitives as the geometry
 tests, and each one is captioned as a platform drawing.
 
-| Figure id                      | Renderer              | Relation preserved from the printed page                                                     |
-| ------------------------------ | --------------------- | -------------------------------------------------------------------------------------------- |
-| `auth-02-blank-sheet`          | `construction-figure` | `A`, `B`, `N` collinear in that order; `M` off the line.                                      |
+| Figure id                      | Renderer              | Relation preserved from the printed page                                                                                                                                          |
+| ------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth-02-blank-sheet`          | `construction-figure` | `A`, `B`, `N` collinear in that order; `M` off the line.                                                                                                                          |
 | `auth-02-definition`           | `construction-figure` | `ABM'M` is a parallelogram; **the printed figure shows only the sides** (`[AM]`, `[BM']` dashed). The diagonals `[AM']`, `[BM]` and the midpoint `I` are the platform's addition. |
-| `auth-02-special-case`         | `construction-figure` | `A`, `M`, `I`, `B`, `M'` collinear with `I` the common midpoint.                             |
-| `auth-02-compass-given`        | `construction-figure` | `[HG]` horizontal, `M` below and to the right of `G`.                                         |
-| `auth-02-compass-construction` | `compass-lab`         | `𝒞₁(M, GH)`, `𝒞₂(H, GM)`, both intersections, the retained one and the rejected one.          |
-| `auth-02-compass-proof`        | `compass-lab`         | `HGMM'` parallelogram, diagonal `[HM]`, single tick on `HG`/`MM'`, double tick on `GM`/`HM'`. |
-| `auth-02-two-cases`            | `point-image-lab`     | Dragging `M` onto `(AB)` flattens the parallelogram but keeps the common midpoint.            |
-| `auth-02-reading-vector`       | `point-image-lab`     | `A → B` and `M → M'` are the same arrow, so `ABM'M` is a parallelogram.                        |
-| `auth-02-hook`                 | `lattice-placement`   | Opening drill: `A → B` is three columns right, one row down.                                  |
-| `auth-02-page8-lab`            | `lattice-placement`   | The printed page-8 sheet (line + points) with the images as placement tasks.                   |
-| `auth-02-triangle-chain`       | `vector-chain`        | Three successive translations of a triangle; the third image returns to `A`.                  |
-| `auth-02-parallelogram-centre` | `vector-chain`        | A parallelogram, its centre, and the three translations the exercise names.                   |
-| `auth-02-exercise-3-lab`       | `lattice-placement`   | The printed page-10 sheet, with two extra rows for `Q`.                                        |
+| `auth-02-special-case`         | `construction-figure` | `A`, `M`, `I`, `B`, `M'` collinear with `I` the common midpoint.                                                                                                                  |
+| `auth-02-compass-given`        | `construction-figure` | `[HG]` horizontal, `M` below and to the right of `G`.                                                                                                                             |
+| `auth-02-compass-construction` | `compass-lab`         | `𝒞₁(M, GH)`, `𝒞₂(H, GM)`, both intersections, the retained one and the rejected one.                                                                                              |
+| `auth-02-compass-proof`        | `compass-lab`         | `HGMM'` parallelogram, diagonal `[HM]`, single tick on `HG`/`MM'`, double tick on `GM`/`HM'`.                                                                                     |
+| `auth-02-two-cases`            | `point-image-lab`     | Dragging `M` onto `(AB)` flattens the parallelogram but keeps the common midpoint.                                                                                                |
+| `auth-02-reading-vector`       | `point-image-lab`     | `A → B` and `M → M'` are the same arrow, so `ABM'M` is a parallelogram.                                                                                                           |
+| `auth-02-hook`                 | `lattice-placement`   | Opening drill: `A → B` is three columns right, one row down.                                                                                                                      |
+| `auth-02-page8-lab`            | `lattice-placement`   | The printed page-8 sheet (line + points) with the images as placement tasks.                                                                                                      |
+| `auth-02-triangle-chain`       | `vector-chain`        | Three successive translations of a triangle; the third image returns to `A`.                                                                                                      |
+| `auth-02-parallelogram-centre` | `vector-chain`        | A parallelogram, its centre, and the three translations the exercise names.                                                                                                       |
+| `auth-02-exercise-3-lab`       | `lattice-placement`   | The printed page-10 sheet, with two extra rows for `Q`.                                                                                                                           |
 
 What the authored figures deliberately **do not** claim: the printed distances.
 The scans give no measurements for the blank-sheet sketches, so those figures
@@ -132,35 +132,35 @@ Four extra `origin: 'authored'` specs live only in the Teacher Area and never
 appear in a student step. Two are `grid-figure` answer sheets that add the
 computed images to the printed sheets:
 
-| Figure id                | Shows                                                                                      |
-| ------------------------ | ------------------------------------------------------------------------------------------ |
-| `auth-02-page8-answers`  | `M' (3,5)`, `N' (−2,5)`, `P' (−1,6)`, with notebook margins on the left and above.           |
+| Figure id                | Shows                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `auth-02-page8-answers`  | `M' (3,5)`, `N' (−2,5)`, `P' (−1,6)`, with notebook margins on the left and above.               |
 | `auth-02-page10-answers` | `M' (6,3)`, `M'' (4,0)`, `N' (2,2)`, `N'' = N`, `P (6,4)`, `Q (4,−2)`, two rows below the sheet. |
 
 The other two are `construction-figure` diagrams for the two «تحقّق من فهمك»
-prompts, whose whole answer is the *order* of the four vertices. The printed page
+prompts, whose whole answer is the _order_ of the four vertices. The printed page
 shows no drawing for them; each diagram is one exact instance of the order the
 solution names, with the translated pair of sides dashed:
 
-| Figure id                | Shows                                                                      |
-| ------------------------ | -------------------------------------------------------------------------- |
-| `auth-02-check-pqnm`     | `P → Q → N → M`, with `[PQ]` and `[MN]` dashed (equal and parallel).        |
-| `auth-02-check-jkrt`     | `J → K → R → T`, with `[JK]` and `[TR]` dashed (equal and parallel).        |
+| Figure id            | Shows                                                                |
+| -------------------- | -------------------------------------------------------------------- |
+| `auth-02-check-pqnm` | `P → Q → N → M`, with `[PQ]` and `[MN]` dashed (equal and parallel). |
+| `auth-02-check-jkrt` | `J → K → R → T`, with `[JK]` and `[TR]` dashed (equal and parallel). |
 
 ## 4. Verification log
 
-| Check                                                        | Where it is asserted                                    |
-| ------------------------------------------------------------ | ------------------------------------------------------- |
-| Coordinates are integers and lie on the sheet                | `sourceFidelity.test.ts`, `GridFigure.test.tsx`          |
-| The page-8 sheet is 9 × 5 with three cells right of `M`      | `lesson-02-geometry.test.ts`                             |
-| `M'`, `N'`, `P'` on page 8 are the computed images            | `lesson-02-rebuild.test.tsx`                             |
-| The six page-10 placements equal the computed images          | `lesson-02-rebuild.test.tsx`                             |
-| `N''` returns to `N`                                          | `lesson-02-geometry.test.ts`                             |
-| The compass intersections are the two circle intersections    | `lesson-02-geometry.test.ts`                             |
-| `G = A` for the triangle chain                                | `lesson-02-geometry.test.ts`                             |
-| The two-case lab's collinear point really is on `(AB)`        | `lesson-02-rebuild.test.tsx`                             |
-| No textbook figure carries a reveal control                   | `sourceFidelity.test.ts`                                 |
-| Changing a grid requires updating this file                   | `sourceFidelity.test.ts` (documented guard)              |
+| Check                                                      | Where it is asserted                            |
+| ---------------------------------------------------------- | ----------------------------------------------- |
+| Coordinates are integers and lie on the sheet              | `sourceFidelity.test.ts`, `GridFigure.test.tsx` |
+| The page-8 sheet is 9 × 5 with three cells right of `M`    | `lesson-02-geometry.test.ts`                    |
+| `M'`, `N'`, `P'` on page 8 are the computed images         | `lesson-02-rebuild.test.tsx`                    |
+| The six page-10 placements equal the computed images       | `lesson-02-rebuild.test.tsx`                    |
+| `N''` returns to `N`                                       | `lesson-02-geometry.test.ts`                    |
+| The compass intersections are the two circle intersections | `lesson-02-geometry.test.ts`                    |
+| `G = A` for the triangle chain                             | `lesson-02-geometry.test.ts`                    |
+| The two-case lab's collinear point really is on `(AB)`     | `lesson-02-rebuild.test.tsx`                    |
+| No textbook figure carries a reveal control                | `sourceFidelity.test.ts`                        |
+| Changing a grid requires updating this file                | `sourceFidelity.test.ts` (documented guard)     |
 
 ## 5. Changing a figure later
 

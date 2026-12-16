@@ -75,8 +75,7 @@ export const L4_EXAMPLE_TWO = {
 export const L4_EXAMPLE_THREE = {
   givens: '$ABCD$ متوازي أضلاع.',
   commonSide: '$[AC]$ ضلع مشتركة للمثلثين $ACB$، $ACD$.',
-  oppositeSides:
-    'وكذلك $AB = CD$ و $AD = BC$ لتساوي كل ضلعين متقابلين في متوازي الأضلاع.',
+  oppositeSides: 'وكذلك $AB = CD$ و $AD = BC$ لتساوي كل ضلعين متقابلين في متوازي الأضلاع.',
   conclusion:
     'فالمثلثان $ACB$، $ACD$ طبوقان لتساوي أطوال أضلاع المثلث الأول مع مقابلاتها في المثلث الآخر.',
 };

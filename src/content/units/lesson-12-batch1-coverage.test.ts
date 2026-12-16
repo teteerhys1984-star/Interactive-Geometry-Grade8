@@ -121,16 +121,14 @@ describe('the Batch 1 exercises of the set', () => {
   it('cites every Batch 1 exercise by its scan and never by an invented page', () => {
     for (const id of BATCH1_STEP_IDS) {
       const step = steps.find((entry) => entry.id === id);
-      expect(String(step?.source?.page)).toMatch(
-        /^صورة المصدر \(الوحدة الثانية\) — السؤال \d+$/,
-      );
+      expect(String(step?.source?.page)).toMatch(/^صورة المصدر \(الوحدة الثانية\) — السؤال \d+$/);
     }
   });
 
   it('shows every printed prompt of Batch 1 verbatim', () => {
-    const batch1Strings = steps.slice(0, BATCH1_STEP_IDS.length).flatMap((step) =>
-      step.blocks.flatMap(collectStrings),
-    );
+    const batch1Strings = steps
+      .slice(0, BATCH1_STEP_IDS.length)
+      .flatMap((step) => step.blocks.flatMap(collectStrings));
     expect(L12B_PRINTED_PROMPTS.length).toBeGreaterThan(0);
     for (const prompt of L12B_PRINTED_PROMPTS) {
       const expected = L12B_PRINTED_PROMPTS.filter((entry) => entry === prompt).length;

@@ -239,19 +239,8 @@ function ArrowHead({
   );
 }
 
-function Polyline({
-  points,
-  className,
-}: {
-  points: readonly FigurePoint[];
-  className?: string;
-}) {
-  return (
-    <polyline
-      points={points.map((p) => `${p.x},${p.y}`).join(' ')}
-      className={className}
-    />
-  );
+function Polyline({ points, className }: { points: readonly FigurePoint[]; className?: string }) {
+  return <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} className={className} />;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -281,10 +270,26 @@ function Q28Source() {
       {/* the parallel mark on (GH) */}
       <ArrowHead at={Q28_ARROWS.black} dx={G.x - H.x} dy={G.y - H.y} />
       {/* the printed equality marks */}
-      <Ticks at={Q28_TICKS.em} count={Q28_TICKS.em.count} angle={Math.atan2(F.y - E.y, F.x - E.x)} />
-      <Ticks at={Q28_TICKS.mf} count={Q28_TICKS.mf.count} angle={Math.atan2(F.y - E.y, F.x - E.x)} />
-      <Ticks at={Q28_TICKS.en} count={Q28_TICKS.en.count} angle={Math.atan2(G.y - E.y, G.x - E.x)} />
-      <Ticks at={Q28_TICKS.ng} count={Q28_TICKS.ng.count} angle={Math.atan2(G.y - E.y, G.x - E.x)} />
+      <Ticks
+        at={Q28_TICKS.em}
+        count={Q28_TICKS.em.count}
+        angle={Math.atan2(F.y - E.y, F.x - E.x)}
+      />
+      <Ticks
+        at={Q28_TICKS.mf}
+        count={Q28_TICKS.mf.count}
+        angle={Math.atan2(F.y - E.y, F.x - E.x)}
+      />
+      <Ticks
+        at={Q28_TICKS.en}
+        count={Q28_TICKS.en.count}
+        angle={Math.atan2(G.y - E.y, G.x - E.x)}
+      />
+      <Ticks
+        at={Q28_TICKS.ng}
+        count={Q28_TICKS.ng.count}
+        angle={Math.atan2(G.y - E.y, G.x - E.x)}
+      />
       <Dot at={M} />
       {/* the point P sits on [EH] where the red line crosses it */}
       <Dot at={P} />
@@ -397,7 +402,11 @@ function Q32Source() {
 function Q33CaseOneSource() {
   const { S, T, U, N, K, I, J } = Q33_CASE_ONE_POINTS;
   return (
-    <svg viewBox={Q33_CASE_ONE_VIEW_BOX} role="img" aria-label="الشكل المرافق للحالة الأولى من السؤال 33">
+    <svg
+      viewBox={Q33_CASE_ONE_VIEW_BOX}
+      role="img"
+      aria-label="الشكل المرافق للحالة الأولى من السؤال 33"
+    >
       <Polyline points={[S, T, U, S]} className={styles.outline} />
       <Polyline points={[N, K]} className={styles.redLine} />
       <Polyline points={[I, J]} className={styles.redLine} />
@@ -419,7 +428,11 @@ function Q33CaseOneSource() {
 function Q33CaseTwoSource() {
   const { A, B, C, D, E, G, H, I, M } = Q33_CASE_TWO_POINTS;
   return (
-    <svg viewBox={Q33_CASE_TWO_VIEW_BOX} role="img" aria-label="الشكل المرافق للحالة الثانية من السؤال 33">
+    <svg
+      viewBox={Q33_CASE_TWO_VIEW_BOX}
+      role="img"
+      aria-label="الشكل المرافق للحالة الثانية من السؤال 33"
+    >
       {/* the ray A-B-C, the line A-H-D-I-E and the line E-M-G */}
       <Polyline points={[A, B, C]} className={styles.outline} />
       <Polyline points={[A, H, D, I, E]} className={styles.outline} />
@@ -771,10 +784,30 @@ function Q1Source() {
       <Polyline points={[A, D]} className={styles.outline} />
       <Polyline points={[B, K]} className={styles.outline} />
       <Polyline points={[I, J]} className={styles.outline} />
-      <Ticks at={Q1_TICKS.ai} count={Q1_TICKS.ai.count} angle={Math.atan2(C.y - A.y, C.x - A.x)} tone="red" />
-      <Ticks at={Q1_TICKS.ic} count={Q1_TICKS.ic.count} angle={Math.atan2(C.y - A.y, C.x - A.x)} tone="red" />
-      <Ticks at={Q1_TICKS.aj} count={Q1_TICKS.aj.count} angle={Math.atan2(D.y - A.y, D.x - A.x)} tone="red" />
-      <Ticks at={Q1_TICKS.jd} count={Q1_TICKS.jd.count} angle={Math.atan2(D.y - A.y, D.x - A.x)} tone="red" />
+      <Ticks
+        at={Q1_TICKS.ai}
+        count={Q1_TICKS.ai.count}
+        angle={Math.atan2(C.y - A.y, C.x - A.x)}
+        tone="red"
+      />
+      <Ticks
+        at={Q1_TICKS.ic}
+        count={Q1_TICKS.ic.count}
+        angle={Math.atan2(C.y - A.y, C.x - A.x)}
+        tone="red"
+      />
+      <Ticks
+        at={Q1_TICKS.aj}
+        count={Q1_TICKS.aj.count}
+        angle={Math.atan2(D.y - A.y, D.x - A.x)}
+        tone="red"
+      />
+      <Ticks
+        at={Q1_TICKS.jd}
+        count={Q1_TICKS.jd.count}
+        angle={Math.atan2(D.y - A.y, D.x - A.x)}
+        tone="red"
+      />
       <LabelText text="A" at={A} dx={-10} dy={-8} anchor="end" />
       <LabelText text="B" at={B} dx={12} dy={-4} anchor="start" />
       <LabelText text="C" at={C} dx={-12} dy={8} anchor="end" />
@@ -789,11 +822,25 @@ function Q1Source() {
 function Q1CaseThreeSource() {
   const { A, B, C, I, J } = Q1_CASE_THREE_POINTS;
   return (
-    <svg viewBox={Q1_CASE_THREE_VIEW_BOX} role="img" aria-label="الشكل الثالث من البند الثالث للسؤال 1">
+    <svg
+      viewBox={Q1_CASE_THREE_VIEW_BOX}
+      role="img"
+      aria-label="الشكل الثالث من البند الثالث للسؤال 1"
+    >
       <Polyline points={[A, B, C, A]} className={styles.outline} />
       <Polyline points={[I, J]} className={styles.outline} />
-      <Ticks at={Q1_CASE_THREE_TICKS.bi} count={Q1_CASE_THREE_TICKS.bi.count} angle={Math.atan2(C.y - B.y, C.x - B.x)} tone="red" />
-      <Ticks at={Q1_CASE_THREE_TICKS.ic} count={Q1_CASE_THREE_TICKS.ic.count} angle={Math.atan2(C.y - B.y, C.x - B.x)} tone="red" />
+      <Ticks
+        at={Q1_CASE_THREE_TICKS.bi}
+        count={Q1_CASE_THREE_TICKS.bi.count}
+        angle={Math.atan2(C.y - B.y, C.x - B.x)}
+        tone="red"
+      />
+      <Ticks
+        at={Q1_CASE_THREE_TICKS.ic}
+        count={Q1_CASE_THREE_TICKS.ic.count}
+        angle={Math.atan2(C.y - B.y, C.x - B.x)}
+        tone="red"
+      />
       <LabelText text="A" at={A} dx={-12} dy={8} anchor="end" />
       <LabelText text="B" at={B} dx={0} dy={-10} />
       <LabelText text="C" at={C} dx={12} dy={10} anchor="start" />
@@ -807,7 +854,11 @@ function Q1CaseThreeSource() {
 function Q1CaseTwoSource() {
   const { A, B, C, I, J } = Q1_CASE_TWO_POINTS;
   return (
-    <svg viewBox={Q1_CASE_TWO_VIEW_BOX} role="img" aria-label="الشكل الثاني من البند الثالث للسؤال 1">
+    <svg
+      viewBox={Q1_CASE_TWO_VIEW_BOX}
+      role="img"
+      aria-label="الشكل الثاني من البند الثالث للسؤال 1"
+    >
       <Polyline points={[A, B, C, A]} className={styles.outline} />
       <Polyline points={[I, J]} className={styles.outline} />
       <LabelText text="A" at={A} dx={12} dy={6} anchor="start" />
@@ -823,7 +874,11 @@ function Q1CaseTwoSource() {
 function Q1CaseOneSource() {
   const { A, B, C, I, J } = Q1_CASE_ONE_POINTS;
   return (
-    <svg viewBox={Q1_CASE_ONE_VIEW_BOX} role="img" aria-label="الشكل الأول من البند الثالث للسؤال 1">
+    <svg
+      viewBox={Q1_CASE_ONE_VIEW_BOX}
+      role="img"
+      aria-label="الشكل الأول من البند الثالث للسؤال 1"
+    >
       <Polyline points={[A, B, C, A]} className={styles.outline} />
       <Polyline points={[I, J]} className={styles.outline} />
       <RightAngleMark at={B} size={24} tone="red" />
@@ -843,7 +898,11 @@ function Q1CaseOneSource() {
 function Q1ThalesSource() {
   const { N, A, B, M, P } = Q1_THALES_POINTS;
   return (
-    <svg viewBox={Q1_THALES_VIEW_BOX} role="img" aria-label="الشكل المرافق للبندين الرابع والخامس من السؤال 1">
+    <svg
+      viewBox={Q1_THALES_VIEW_BOX}
+      role="img"
+      aria-label="الشكل المرافق للبندين الرابع والخامس من السؤال 1"
+    >
       <Polyline points={[N, A, B, N]} className={styles.outline} />
       <Polyline points={[M, P]} className={styles.outline} />
       <LabelText text="N" at={N} dx={2} dy={-10} />
@@ -866,14 +925,23 @@ function Q1ThalesSource() {
 function Q2CirclesSource() {
   const { O, OPrime, radius, radiusPrime, A, B, BPrime } = Q2_CIRCLES;
   return (
-    <svg viewBox={Q2_CIRCLES_VIEW_BOX} role="img" aria-label="الشكل المرافق للبند الأول من السؤال 2">
+    <svg
+      viewBox={Q2_CIRCLES_VIEW_BOX}
+      role="img"
+      aria-label="الشكل المرافق للبند الأول من السؤال 2"
+    >
       <circle cx={O.x} cy={O.y} r={radius} className={styles.outline} />
       <circle cx={OPrime.x} cy={OPrime.y} r={radiusPrime} className={styles.outline} />
       <Polyline points={[A, B]} className={styles.outline} />
       <Polyline points={[A, BPrime]} className={styles.outline} />
       {/* the printed centre ticks right at O and O' */}
       <Ticks at={O} count={1} angle={Math.atan2(B.y - A.y, B.x - A.x)} tone="black" />
-      <Ticks at={OPrime} count={1} angle={Math.atan2(BPrime.y - A.y, BPrime.x - A.x)} tone="black" />
+      <Ticks
+        at={OPrime}
+        count={1}
+        angle={Math.atan2(BPrime.y - A.y, BPrime.x - A.x)}
+        tone="black"
+      />
       <LabelText text="ℭ" at={{ x: 52, y: 42 }} dx={0} dy={0} />
       <LabelText text="ℭ′" at={{ x: 468, y: 66 }} dx={0} dy={0} />
       <LabelText text="A" at={A} dx={0} dy={-14} />
@@ -888,11 +956,25 @@ function Q2CirclesSource() {
 function Q2TriangleSource() {
   const { A, B, C, J, K } = Q2_TRIANGLE_POINTS;
   return (
-    <svg viewBox={Q2_TRIANGLE_VIEW_BOX} role="img" aria-label="الشكل المرافق للبند الثاني من السؤال 2">
+    <svg
+      viewBox={Q2_TRIANGLE_VIEW_BOX}
+      role="img"
+      aria-label="الشكل المرافق للبند الثاني من السؤال 2"
+    >
       <Polyline points={[A, B, C, A]} className={styles.outline} />
       <Polyline points={[J, K]} className={styles.outline} />
-      <Ticks at={Q2_TRIANGLE_TICKS.aj} count={Q2_TRIANGLE_TICKS.aj.count} angle={Math.atan2(B.y - A.y, B.x - A.x)} tone="red" />
-      <Ticks at={Q2_TRIANGLE_TICKS.jb} count={Q2_TRIANGLE_TICKS.jb.count} angle={Math.atan2(B.y - A.y, B.x - A.x)} tone="red" />
+      <Ticks
+        at={Q2_TRIANGLE_TICKS.aj}
+        count={Q2_TRIANGLE_TICKS.aj.count}
+        angle={Math.atan2(B.y - A.y, B.x - A.x)}
+        tone="red"
+      />
+      <Ticks
+        at={Q2_TRIANGLE_TICKS.jb}
+        count={Q2_TRIANGLE_TICKS.jb.count}
+        angle={Math.atan2(B.y - A.y, B.x - A.x)}
+        tone="red"
+      />
       <Dot at={J} />
       <Dot at={K} />
       <LabelText text="A" at={A} dx={0} dy={-10} />
@@ -908,7 +990,11 @@ function Q2TriangleSource() {
 function Q2QuadrilateralSource() {
   const { M, A, B, C, D, E, F } = Q2_QUADRILATERAL_POINTS;
   return (
-    <svg viewBox={Q2_QUADRILATERAL_VIEW_BOX} role="img" aria-label="الشكل المرافق للبند الرابع من السؤال 2">
+    <svg
+      viewBox={Q2_QUADRILATERAL_VIEW_BOX}
+      role="img"
+      aria-label="الشكل المرافق للبند الرابع من السؤال 2"
+    >
       <Polyline points={[M, D]} className={styles.outline} />
       <Polyline points={[M, E]} className={styles.outline} />
       <Polyline points={[M, F]} className={styles.outline} />
@@ -993,10 +1079,30 @@ function Q5Source() {
       <Polyline points={[I, K]} className={styles.redLine} />
       <Polyline points={[I, J]} className={styles.redLine} />
       <Polyline points={[J, K]} className={styles.redLine} />
-      <Ticks at={Q5_TICKS.ai} count={Q5_TICKS.ai.count} angle={Math.atan2(B.y - A.y, B.x - A.x)} tone="black" />
-      <Ticks at={Q5_TICKS.ib} count={Q5_TICKS.ib.count} angle={Math.atan2(B.y - A.y, B.x - A.x)} tone="black" />
-      <Ticks at={Q5_TICKS.ak} count={Q5_TICKS.ak.count} angle={Math.atan2(C.y - A.y, C.x - A.x)} tone="black" />
-      <Ticks at={Q5_TICKS.kc} count={Q5_TICKS.kc.count} angle={Math.atan2(C.y - A.y, C.x - A.x)} tone="black" />
+      <Ticks
+        at={Q5_TICKS.ai}
+        count={Q5_TICKS.ai.count}
+        angle={Math.atan2(B.y - A.y, B.x - A.x)}
+        tone="black"
+      />
+      <Ticks
+        at={Q5_TICKS.ib}
+        count={Q5_TICKS.ib.count}
+        angle={Math.atan2(B.y - A.y, B.x - A.x)}
+        tone="black"
+      />
+      <Ticks
+        at={Q5_TICKS.ak}
+        count={Q5_TICKS.ak.count}
+        angle={Math.atan2(C.y - A.y, C.x - A.x)}
+        tone="black"
+      />
+      <Ticks
+        at={Q5_TICKS.kc}
+        count={Q5_TICKS.kc.count}
+        angle={Math.atan2(C.y - A.y, C.x - A.x)}
+        tone="black"
+      />
       <Ticks at={Q5_TICKS.bj} count={Q5_TICKS.bj.count} angle={0} tone="black" />
       <Ticks at={Q5_TICKS.jc} count={Q5_TICKS.jc.count} angle={0} tone="black" />
       <LabelText text="A" at={A} dx={0} dy={-10} />
@@ -1108,7 +1214,13 @@ function Q13Source() {
   const { frame, A, B, aTo, bTo } = Q13_POINTS;
   return (
     <svg viewBox={Q13_VIEW_BOX} role="img" aria-label="الشكل المرافق للسؤال 13">
-      <rect x={frame.x} y={frame.y} width={frame.width} height={frame.height} className={styles.outline} />
+      <rect
+        x={frame.x}
+        y={frame.y}
+        width={frame.width}
+        height={frame.height}
+        className={styles.outline}
+      />
       <Polyline points={[A, B]} className={styles.blueLine} />
       <Polyline points={[A, aTo]} className={styles.blueLine} />
       <Polyline points={[B, bTo]} className={styles.blueLine} />
@@ -1126,8 +1238,18 @@ function Q14Source() {
       <Polyline points={[A, D]} className={styles.outline} />
       <Polyline points={[F, C]} className={styles.outline} />
       <Polyline points={[E, D]} className={styles.outline} />
-      <Ticks at={Q14_TICKS.am} count={Q14_TICKS.am.count} angle={Math.atan2(D.y - A.y, D.x - A.x)} tone="black" />
-      <Ticks at={Q14_TICKS.md} count={Q14_TICKS.md.count} angle={Math.atan2(D.y - A.y, D.x - A.x)} tone="black" />
+      <Ticks
+        at={Q14_TICKS.am}
+        count={Q14_TICKS.am.count}
+        angle={Math.atan2(D.y - A.y, D.x - A.x)}
+        tone="black"
+      />
+      <Ticks
+        at={Q14_TICKS.md}
+        count={Q14_TICKS.md.count}
+        angle={Math.atan2(D.y - A.y, D.x - A.x)}
+        tone="black"
+      />
       <ArrowHead at={Q14_ARROWS.fc} dx={C.x - F.x} dy={C.y - F.y} />
       <ArrowHead at={Q14_ARROWS.ed} dx={D.x - E.x} dy={D.y - E.y} />
       <Ticks at={{ x: 116.75, y: 367.75 }} count={2} angle={0} tone="black" />

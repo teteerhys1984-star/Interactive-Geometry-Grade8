@@ -3,7 +3,11 @@ import type { ContentBlock, DiagramSpec } from '../schema';
 import { allLessons, getLesson } from '../registry';
 import { lesson17 } from './lesson-17-unit-three-exercises';
 import { lesson17Steps } from './lesson-17-steps';
-import { L17_DERIVED_SOLUTIONS, L17_TEACHER_NOTES, L17_WORKED_SOLUTIONS } from './lesson-17-teacher';
+import {
+  L17_DERIVED_SOLUTIONS,
+  L17_TEACHER_NOTES,
+  L17_WORKED_SOLUTIONS,
+} from './lesson-17-teacher';
 import { L17_GIVEN_FIGURES, L17_SCENES } from './lesson-17-figures';
 import { L17_SOLUTION_FIGURES } from './lesson-17-solution-figures';
 import { L17_SOURCE_PAGE } from './lesson-17-questions';
@@ -222,7 +226,9 @@ describe('Unit 3 exercise set — registration and printed sequence', () => {
 describe('Unit 3 exercise set — the worked solution behind every question', () => {
   it('carries one solution per printed main question, and none for 8', () => {
     expect(L17_DERIVED_SOLUTIONS).toHaveLength(28);
-    const numbers = L17_DERIVED_SOLUTIONS.map((solution) => Number(solution.id.replace('l17-q', '')));
+    const numbers = L17_DERIVED_SOLUTIONS.map((solution) =>
+      Number(solution.id.replace('l17-q', '')),
+    );
     expect(numbers).toEqual(QUESTION_NUMBERS);
     expect(numbers).not.toContain(8);
     expect(lesson17.teacherResources?.textbookSolutions).toHaveLength(28);
@@ -257,8 +263,9 @@ describe('Unit 3 exercise set — the worked solution behind every question', ()
       const n = QUESTION_NUMBERS[index]!;
       const expected = PRINTED_PARTS[n]!;
       const branchTitles = card.blocks
-        .filter((block): block is Extract<ContentBlock, { type: 'callout' }> =>
-          block.type === 'callout' && (block.title ?? '').startsWith('الفرع'),
+        .filter(
+          (block): block is Extract<ContentBlock, { type: 'callout' }> =>
+            block.type === 'callout' && (block.title ?? '').startsWith('الفرع'),
         )
         .map((block) => (block.title ?? '').replace('الفرع ', ''));
       expect(branchTitles, `question ${n}`).toEqual(expected);
@@ -392,9 +399,14 @@ describe('Unit 3 exercise set — figures', () => {
 
   it('keeps the nine printed figures in every student step that needs one', () => {
     expect(L17_GIVEN_FIGURES).toHaveLength(9);
-    const printedIds = new Set(L17_GIVEN_FIGURES.flatMap((figure) => collectDiagrams(figure.block)).map((d) => d.id));
+    const printedIds = new Set(
+      L17_GIVEN_FIGURES.flatMap((figure) => collectDiagrams(figure.block)).map((d) => d.id),
+    );
     for (const id of printedIds) {
-      expect(studentDiagrams.some((diagram) => diagram.id === id), `${id} missing`).toBe(true);
+      expect(
+        studentDiagrams.some((diagram) => diagram.id === id),
+        `${id} missing`,
+      ).toBe(true);
     }
     expect(printedIds).toEqual(
       new Set([
@@ -430,7 +442,9 @@ describe('Unit 3 exercise set — figures', () => {
 
   it('every question that needs a construction figure has one', () => {
     // Questions whose answer builds new points: the card must draw them.
-    for (const n of [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]) {
+    for (const n of [
+      3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+    ]) {
       const index = QUESTION_NUMBERS.indexOf(n);
       const card = solutionCard(index);
       const step = lesson17Steps[index]!;

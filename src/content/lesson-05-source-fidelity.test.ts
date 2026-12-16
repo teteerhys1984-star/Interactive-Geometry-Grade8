@@ -70,7 +70,9 @@ function cardOf(stepId: string): GroupBlock {
 
 function figureIdsOf(stepId: string): string[] {
   return stepById(stepId)
-    .blocks.filter((block): block is Extract<ContentBlock, { type: 'figure' }> => block.type === 'figure')
+    .blocks.filter(
+      (block): block is Extract<ContentBlock, { type: 'figure' }> => block.type === 'figure',
+    )
     .map((block) => block.diagram.id);
 }
 
@@ -159,11 +161,7 @@ describe('Lesson 5 — Q1–Q2 source fidelity', () => {
   });
 
   it('keeps the five textbook figures attached to their printed parts', () => {
-    expect(figureIdsOf('exercise-q1')).toEqual([
-      'fig-ex5-q1-1',
-      'fig-ex5-q1-8',
-      'fig-ex5-q1-9',
-    ]);
+    expect(figureIdsOf('exercise-q1')).toEqual(['fig-ex5-q1-1', 'fig-ex5-q1-8', 'fig-ex5-q1-9']);
     expect(figureIdsOf('exercise-q2')).toEqual(['fig-ex5-q2-1', 'fig-ex5-q2-3']);
     for (const id of ['exercise-q1', 'exercise-q2']) {
       for (const block of stepById(id).blocks) {

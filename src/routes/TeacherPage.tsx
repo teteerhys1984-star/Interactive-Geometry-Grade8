@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageShell } from '@/components/layout';
 import { Callout, EmptyState } from '@/components/ui';
@@ -5,7 +6,7 @@ import { TeacherGate } from '@/components/teacher';
 import { isCourseEmpty, referenceFigures, subject } from '@/content/registry';
 import type { Lesson } from '@/content/schema';
 import { routes } from '@/lib/routes';
-import { loadProgress, resetProgress } from '@/lib/progress';
+import { exportProgress, importProgress, loadProgress, resetProgress } from '@/lib/progress';
 import styles from './TeacherPage.module.css';
 
 /**
@@ -98,10 +99,13 @@ function TeacherDashboard({ onLock }: { onLock: () => void }) {
         ))
       )}
 
+      <ProgressBackup />
+
       <Callout variant="note" title="ملاحظة">
         <p>
           بيانات التقدّم محفوظة في متصفّح هذا الجهاز فقط (localStorage)، ولا تُرسل إلى أي خادم ولا
-          تُشارك بين الأجهزة.
+          تُشارك بين الأجهزة. استخدم النسخ الاحتياطي أعلاه لنقل التقدّم إلى جهاز آخر أو للاحتفاظ
+          بنسخة قبل تفريغ بيانات الموقع.
         </p>
       </Callout>
     </div>
@@ -157,5 +161,75 @@ function LessonCard({ lesson }: { lesson: Lesson }) {
         فتح منطقة المعلم
       </Link>
     </li>
+  );
+}
+
+/**
+ * Backup panel (P3-10): progress lives in this browser only, so the teacher can
+ * take a JSON copy to another machine and restore it there. The button that
+ * downloads never touches the network; the import validates the whole file
+ * before it replaces anything.
+ */
+function ProgressBackup() {
+  const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  function download() {
+    const date = new Date().toISOString().slice(0, 10);
+    const blob = new Blob([exportProgress()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `geometry-g8-progress-${date}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setMessage({ kind: 'ok', text: 'تم تنزيل نسخة احتياطية من تقدّم هذا الجهاز.' });
+  }
+
+  async function restore(file: File) {
+    const result = importProgress(await file.text());
+    if (!result.ok) {
+      setMessage({ kind: 'error', text: `لم يُستورد الملف: ${result.error}` });
+      return;
+    }
+    const lessons = Object.keys(result.state.lessons).length;
+    setMessage({
+      kind: 'ok',
+      text: `تم استيراد التقدّم: ${String(lessons)} درساً محفوظاً. أعد تحميل الصفحة لرؤية التحديث.`,
+    });
+  }
+
+  return (
+    <section className={styles.backup} aria-label="نسخ احتياطي للتقدّم">
+      <h2 className={styles.backupTitle}>نسخ احتياطي للتقدّم</h2>
+      <div className={styles.toolbar}>
+        <button type="button" className={styles.secondary} onClick={download}>
+          تنزيل نسخة احتياطية (JSON)
+        </button>
+        <button type="button" className={styles.secondary} onClick={() => input.current?.click()}>
+          استيراد نسخة احتياطية
+        </button>
+        <input
+          ref={input}
+          type="file"
+          accept="application/json,.json"
+          className={styles.fileInput}
+          aria-label="ملف النسخة الاحتياطية"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) void restore(file);
+            event.target.value = '';
+          }}
+        />
+      </div>
+      {message ? (
+        <p
+          className={message.kind === 'error' ? styles.backupError : styles.backupOk}
+          role={message.kind === 'error' ? 'alert' : 'status'}
+        >
+          {message.text}
+        </p>
+      ) : null}
+    </section>
   );
 }

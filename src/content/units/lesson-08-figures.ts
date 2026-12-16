@@ -491,7 +491,7 @@ export const figPracticeSemicircle = constructed(
 export const figPracticeSymmetric = constructed(
   {
     id: 'fig-l8-practice-symmetric',
-    alt: 'المثلث $ABC$، والنقطتان $B\'$ و$C\'$ نظيرتا $A$ بالنسبة إلى $B$ و$C$ على الترتيب، فالقطعتان $[AB\']$ و$[AC\']$ تحملان علامات التناصف، والقطعة $[B\'C\']$ مرسومة بخط متقطّع.',
+    alt: "المثلث $ABC$، والنقطتان $B'$ و$C'$ نظيرتا $A$ بالنسبة إلى $B$ و$C$ على الترتيب، فالقطعتان $[AB']$ و$[AC']$ تحملان علامات التناصف، والقطعة $[B'C']$ مرسومة بخط متقطّع.",
     caption: `صفحة ٣٣ — ${CAPTION_AUTHORED}`,
     source: page33Practice2,
   },

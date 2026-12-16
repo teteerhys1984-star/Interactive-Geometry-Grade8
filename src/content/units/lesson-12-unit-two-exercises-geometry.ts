@@ -292,12 +292,7 @@ export function isOnSegment(p: FigurePoint, a: FigurePoint, b: FigurePoint, tol:
 }
 
 /** True when the three points are collinear within `tol` pixels. */
-export function areCollinear(
-  a: FigurePoint,
-  b: FigurePoint,
-  c: FigurePoint,
-  tol: number,
-): boolean {
+export function areCollinear(a: FigurePoint, b: FigurePoint, c: FigurePoint, tol: number): boolean {
   const length = distance(a, c) || 1;
   return Math.abs(crossProduct(a, c, b)) / length <= tol;
 }
@@ -364,11 +359,11 @@ export const Q20_BOXES: FlowBoxes = {
   /** «$ABC$ قائم في $A$» — the head of the left column. */
   given: { x: 84, y: 311, width: 157, height: 71, text: 'ABC قائم في A' },
   /** «$C'$ منتصف $[AB]$». */
-  cMidpoint: { x: 257, y: 311, width: 191, height: 71, text: "C′ منتصف [AB]" },
+  cMidpoint: { x: 257, y: 311, width: 191, height: 71, text: 'C′ منتصف [AB]' },
   /** «$A'$ منتصف $[BC]$». */
-  aMidpoint: { x: 454, y: 311, width: 181, height: 71, text: "A′ منتصف [BC]" },
+  aMidpoint: { x: 454, y: 311, width: 181, height: 71, text: 'A′ منتصف [BC]' },
   /** «$B'$ منتصف $[AC]$». */
-  bMidpoint: { x: 642, y: 311, width: 188, height: 71, text: "B′ منتصف [AC]" },
+  bMidpoint: { x: 642, y: 311, width: 188, height: 71, text: 'B′ منتصف [AC]' },
   /** the printed dotted blank under the two midpoints of [AB] and [BC]. */
   blankLeft: { x: 374, y: 413, width: 145, height: 46, blank: true },
   /** the printed dotted blank under the two midpoints of [BC] and [AC]. */
